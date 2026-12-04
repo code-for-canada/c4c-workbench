@@ -20,14 +20,15 @@ const stage = join(dist, "stage");
 const pluginDir = join(stage, name);
 const zipPath = join(dist, `${name}-${version}.zip`);
 
-// Repo-only files that don't belong in an installed plugin.
-const EXCLUDE = new Set([".git", "dist", "scripts", ".gitignore", ".DS_Store", ".gitkeep"]);
+// Repo-only top-level entries, and junk skipped at any depth. Skills keep their own scripts/ folders.
+const ROOT_ONLY = new Set([".git", "dist", "scripts", ".gitignore"]);
+const EXCLUDE = new Set(["node_modules", ".DS_Store", ".gitkeep"]);
 
 rmSync(stage, { recursive: true, force: true });
 rmSync(zipPath, { force: true });
 mkdirSync(pluginDir, { recursive: true });
 for (const entry of readdirSync(root)) {
-  if (EXCLUDE.has(entry)) continue;
+  if (ROOT_ONLY.has(entry) || EXCLUDE.has(entry)) continue;
   cpSync(join(root, entry), join(pluginDir, entry), {
     recursive: true,
     filter: (src) => !EXCLUDE.has(basename(src)),

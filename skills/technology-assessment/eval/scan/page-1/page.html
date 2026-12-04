@@ -1,0 +1,112 @@
+<!DOCTYPE html><html><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fern &amp; Foliage — houseplants, pots, and care kits delivered to your door.">
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
+    header { background: #1f513f; padding: 16px 24px; display: flex; align-items: center; gap: 16px; }
+    .logo { width: 40px; height: 40px; background: #cfe8d8; border-radius: 6px; }
+    nav a { color: #b9c7c0; margin-right: 16px; text-decoration: none; } /* low-contrast nav links on dark green */
+    .search { margin-left: auto; display: flex; gap: 8px; }
+    .icon-btn { background: #1f513f; border: 1px solid #2c6b53; color: #fff; width: 36px; height: 36px; border-radius: 6px; cursor: pointer; }
+    main { max-width: 960px; margin: 24px auto; padding: 0 24px; }
+    .hero { width: 100%; height: 220px; background: #e8f0eb; display: block; }
+    .muted { color: #aeb4b0; } /* low contrast on white */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px; }
+    .card { border: 1px solid #e2e2e2; border-radius: 8px; padding: 12px; }
+    .card img { width: 100%; height: 140px; background: #f0f3f1; display: block; }
+    .price { color: #2c6b53; font-weight: 700; }
+    .sale { color: #d98f9a; font-size: 13px; } /* low contrast pink on white */
+    footer { background: #f4f6f5; padding: 24px; margin-top: 40px; color: #555; }
+    .newsletter input { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- logo image with no alt -->
+    <img class="logo" src="/img/logo.png">
+    <nav>
+      <a href="/shop">Shop</a>
+      <a href="/care">Care guides</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="search">
+      <!-- search field with no label -->
+      <input type="text" id="q" placeholder="Search plants">
+      <!-- icon-only button with no accessible name -->
+      <button class="icon-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- hero image with no alt -->
+    <img class="hero" src="/img/hero-monstera.jpg">
+
+    <h1>Bring the outside in</h1>
+    <!-- heading level jumps from h1 to h3 -->
+    <h3>Best sellers this week</h3>
+    <p class="muted">Free shipping on orders over $50. Hand-picked by our plant nerds.</p>
+
+    <section class="grid" id="products">
+      <div class="card">
+        <img src="/img/monstera.jpg">
+        <h4>Monstera Deliciosa</h4>
+        <p class="price">$42</p>
+        <p class="sale">Save 15% this week</p>
+        <!-- icon-only "add to cart" link with no text -->
+        <a href="/cart/add?id=monstera">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="card">
+        <img src="/img/snake-plant.jpg">
+        <h4>Snake Plant</h4>
+        <p class="price">$28</p>
+        <a href="/cart/add?id=snake-plant">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="card">
+        <img src="/img/pothos.jpg">
+        <h4>Golden Pothos</h4>
+        <p class="price">$22</p>
+        <a href="/cart/add?id=pothos">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <h3>Watch: repotting in 90 seconds</h3>
+    <!-- iframe with no title -->
+    <iframe width="560" height="315" src="https://www.example.com/embed/repotting"></iframe>
+
+    <footer>
+      <div class="newsletter">
+        <h3>Join the list</h3>
+        <p class="muted">Care tips and 10% off your first order.</p>
+        <!-- newsletter email field with no label -->
+        <input type="email" id="email" placeholder="you@example.com">
+        <button>Subscribe</button>
+      </div>
+    </footer>
+  </main>
+
+
+</body></html>

@@ -1,0 +1,360 @@
+{
+  "checkedAt": "2026-12-04T04:32:44.782Z",
+  "standard": "WCAG 2.2 Level A and AA",
+  "accessibility": "Critical",
+  "pages": [
+    {
+      "url": "file:///<skill>/eval/sample-page.html",
+      "finalUrl": "file:///<skill>/eval/sample-page.html",
+      "title": "",
+      "folder": "page-1",
+      "summary": {
+        "critical": 2,
+        "serious": 5,
+        "moderate": 0,
+        "minor": 0
+      },
+      "violations": [
+        {
+          "rule": "button-name",
+          "impact": "critical",
+          "help": "Buttons must have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+          "tags": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag412",
+            "section508",
+            "section508.22.a",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.4.1.2",
+            "ACT",
+            "RGAAv4",
+            "RGAA-11.9.1"
+          ],
+          "bestPractice": false,
+          "elements": [
+            {
+              "selector": ".icon-btn",
+              "html": "<button class=\"icon-btn\">\n        <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n          <circle cx=\"11\" cy=\"11\" r=\"7\"></circle>\n          <line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"></line>\n        </svg>\n      </button>",
+              "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+              "screenshot": "page-1/button-name-1.png"
+            }
+          ]
+        },
+        {
+          "rule": "image-alt",
+          "impact": "critical",
+          "help": "Images must have alternative text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=playwright",
+          "tags": [
+            "cat.text-alternatives",
+            "wcag2a",
+            "wcag111",
+            "section508",
+            "section508.22.a",
+            "TTv5",
+            "TT7.a",
+            "TT7.b",
+            "EN-301-549",
+            "EN-9.1.1.1",
+            "ACT",
+            "RGAAv4",
+            "RGAA-1.1.1"
+          ],
+          "bestPractice": false,
+          "elements": [
+            {
+              "selector": ".logo",
+              "html": "<img class=\"logo\" src=\"/img/logo.png\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+              "screenshot": "page-1/image-alt-2.png"
+            },
+            {
+              "selector": ".hero",
+              "html": "<img class=\"hero\" src=\"/img/hero-monstera.jpg\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+              "screenshot": "page-1/image-alt-3.png"
+            },
+            {
+              "selector": ".card:nth-child(1) > img[src$=\"monstera.jpg\"]",
+              "html": "<img src=\"/img/monstera.jpg\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+              "screenshot": "page-1/image-alt-4.png"
+            },
+            {
+              "selector": "img[src$=\"snake-plant.jpg\"]",
+              "html": "<img src=\"/img/snake-plant.jpg\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+              "screenshot": "page-1/image-alt-5.png"
+            },
+            {
+              "selector": "img[src$=\"pothos.jpg\"]",
+              "html": "<img src=\"/img/pothos.jpg\">",
+              "failureSummary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+              "screenshot": "page-1/image-alt-6.png"
+            }
+          ]
+        },
+        {
+          "rule": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "tags": [
+            "cat.color",
+            "wcag2aa",
+            "wcag143",
+            "TTv5",
+            "TT13.c",
+            "EN-301-549",
+            "EN-9.1.4.3",
+            "ACT",
+            "RGAAv4",
+            "RGAA-3.2.1"
+          ],
+          "bestPractice": false,
+          "elements": [
+            {
+              "selector": "main > .muted",
+              "html": "<p class=\"muted\">Free shipping on orders over $50. Hand-picked by our plant nerds.</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.1 (foreground color: #aeb4b0, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "screenshot": "page-1/color-contrast-7.png"
+            },
+            {
+              "selector": ".sale",
+              "html": "<p class=\"sale\">Save 15% this week</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.51 (foreground color: #d98f9a, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "screenshot": "page-1/color-contrast-8.png"
+            },
+            {
+              "selector": ".newsletter > .muted",
+              "html": "<p class=\"muted\">Care tips and 10% off your first order.</p>",
+              "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.94 (foreground color: #aeb4b0, background color: #f4f6f5, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "screenshot": "page-1/color-contrast-9.png"
+            }
+          ]
+        },
+        {
+          "rule": "document-title",
+          "impact": "serious",
+          "help": "Documents must have <title> element to aid in navigation",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/document-title?application=playwright",
+          "tags": [
+            "cat.text-alternatives",
+            "wcag2a",
+            "wcag242",
+            "TTv5",
+            "TT12.a",
+            "EN-301-549",
+            "EN-9.2.4.2",
+            "ACT",
+            "RGAAv4",
+            "RGAA-8.5.1"
+          ],
+          "bestPractice": false,
+          "elements": [
+            {
+              "selector": "html",
+              "html": "<html>",
+              "failureSummary": "Fix any of the following:\n  Document does not have a non-empty <title> element",
+              "screenshot": null
+            }
+          ]
+        },
+        {
+          "rule": "frame-title",
+          "impact": "serious",
+          "help": "Frames must have an accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/frame-title?application=playwright",
+          "tags": [
+            "cat.text-alternatives",
+            "wcag2a",
+            "wcag412",
+            "section508",
+            "section508.22.i",
+            "TTv5",
+            "TT12.d",
+            "EN-301-549",
+            "EN-9.4.1.2",
+            "RGAAv4",
+            "RGAA-2.1.1"
+          ],
+          "bestPractice": false,
+          "elements": [
+            {
+              "selector": "iframe",
+              "html": "<iframe width=\"560\" height=\"315\" src=\"https://www.example.com/embed/repotting\"></iframe>",
+              "failureSummary": "Fix any of the following:\n  Element has no title attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+              "screenshot": "page-1/frame-title-11.png"
+            }
+          ]
+        },
+        {
+          "rule": "html-has-lang",
+          "impact": "serious",
+          "help": "<html> element must have a lang attribute",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright",
+          "tags": [
+            "cat.language",
+            "wcag2a",
+            "wcag311",
+            "TTv5",
+            "TT11.a",
+            "EN-301-549",
+            "EN-9.3.1.1",
+            "ACT",
+            "RGAAv4",
+            "RGAA-8.3.1"
+          ],
+          "bestPractice": false,
+          "elements": [
+            {
+              "selector": "html",
+              "html": "<html>",
+              "failureSummary": "Fix any of the following:\n  The <html> element does not have a lang attribute",
+              "screenshot": null
+            }
+          ]
+        },
+        {
+          "rule": "link-name",
+          "impact": "serious",
+          "help": "Links must have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=playwright",
+          "tags": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag244",
+            "wcag412",
+            "section508",
+            "section508.22.a",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.2.4.4",
+            "EN-9.4.1.2",
+            "ACT",
+            "RGAAv4",
+            "RGAA-6.2.1"
+          ],
+          "bestPractice": false,
+          "elements": [
+            {
+              "selector": "a[href=\"/cart/add?id=monstera\"]",
+              "html": "<a href=\"/cart/add?id=monstera\">",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute",
+              "screenshot": "page-1/link-name-13.png"
+            },
+            {
+              "selector": "a[href=\"/cart/add?id=snake-plant\"]",
+              "html": "<a href=\"/cart/add?id=snake-plant\">",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute",
+              "screenshot": "page-1/link-name-14.png"
+            },
+            {
+              "selector": "a[href=\"/cart/add?id=pothos\"]",
+              "html": "<a href=\"/cart/add?id=pothos\">",
+              "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute",
+              "screenshot": "page-1/link-name-15.png"
+            }
+          ]
+        },
+        {
+          "rule": "heading-order",
+          "impact": "moderate",
+          "help": "Heading levels should only increase by one",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=playwright",
+          "tags": [
+            "cat.semantics",
+            "best-practice"
+          ],
+          "bestPractice": true,
+          "elements": [
+            {
+              "selector": "h3:nth-child(3)",
+              "html": "<h3>Best sellers this week</h3>",
+              "failureSummary": "Fix any of the following:\n  Heading order invalid",
+              "screenshot": "page-1/heading-order-16.png"
+            }
+          ]
+        }
+      ],
+      "needsReview": [],
+      "images": [
+        {
+          "selector": "[data-a11y-img=\"0\"]",
+          "src": "file:///img/logo.png",
+          "alt": null,
+          "inLink": false,
+          "linkHref": null,
+          "linkText": null,
+          "figcaption": null,
+          "role": null,
+          "ariaHidden": null,
+          "width": 40,
+          "height": 40,
+          "screenshot": "page-1/img-1.png"
+        },
+        {
+          "selector": "[data-a11y-img=\"1\"]",
+          "src": "file:///img/hero-monstera.jpg",
+          "alt": null,
+          "inLink": false,
+          "linkHref": null,
+          "linkText": null,
+          "figcaption": null,
+          "role": null,
+          "ariaHidden": null,
+          "width": 960,
+          "height": 220,
+          "screenshot": "page-1/img-2.png"
+        },
+        {
+          "selector": "[data-a11y-img=\"2\"]",
+          "src": "file:///img/monstera.jpg",
+          "alt": null,
+          "inLink": false,
+          "linkHref": null,
+          "linkText": null,
+          "figcaption": null,
+          "role": null,
+          "ariaHidden": null,
+          "width": 281,
+          "height": 140,
+          "screenshot": "page-1/img-3.png"
+        },
+        {
+          "selector": "[data-a11y-img=\"3\"]",
+          "src": "file:///img/snake-plant.jpg",
+          "alt": null,
+          "inLink": false,
+          "linkHref": null,
+          "linkText": null,
+          "figcaption": null,
+          "role": null,
+          "ariaHidden": null,
+          "width": 281,
+          "height": 140,
+          "screenshot": "page-1/img-4.png"
+        },
+        {
+          "selector": "[data-a11y-img=\"4\"]",
+          "src": "file:///img/pothos.jpg",
+          "alt": null,
+          "inLink": false,
+          "linkHref": null,
+          "linkText": null,
+          "figcaption": null,
+          "role": null,
+          "ariaHidden": null,
+          "width": 281,
+          "height": 140,
+          "screenshot": "page-1/img-5.png"
+        }
+      ]
+    }
+  ]
+}

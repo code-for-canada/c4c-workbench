@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technology Portfolio Priorities</title>
+<style>
+:root{--bg:#fff;--fg:#1b1f24;--muted:#5f6b7a;--line:#e3e7ec;--soft:#f5f7f9;--accent:#1f5fbf;--miss:#fff3cd;
+  --b0:#e6eaef;--b1:#f9e79f;--b2:#f5b26b;--b3:#d9534f;--b3fg:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--fg:#e6e9ed;--muted:#97a1ad;--line:#2a2f36;--soft:#1a1d22;--accent:#7aa7ff;--miss:#3a3216;
+  --b0:#2a2f36;--b1:#5c5220;--b2:#7a4a1c;--b3:#a3332f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px 0}
+h1{font-size:18px;margin:0}
+nav{display:flex;gap:2px;overflow-x:auto;padding:12px 20px 0;border-bottom:1px solid var(--line)}
+nav button{all:unset;cursor:pointer;padding:8px 12px;border-bottom:2px solid transparent;color:var(--muted);white-space:nowrap}
+nav button[aria-selected=true]{color:var(--fg);border-color:var(--accent);font-weight:600}
+main{padding:16px 20px 40px;max-width:1600px}
+h2{font-size:16px;margin:0 0 4px}
+.q{color:var(--muted);margin:0 0 12px}
+/* controls: one height, one font, one focus ring */
+.btn,.chip,input[type=search]{font:500 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;height:30px;color:var(--fg);transition:background .12s,border-color .12s,opacity .15s,box-shadow .15s,filter .12s}
+.btn{display:inline-flex;align-items:center;padding:0 12px;border:1px solid var(--line);background:var(--bg);border-radius:6px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--soft);border-color:var(--muted)}
+.btn:focus-visible,.chip:focus-visible,.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.actions{display:flex;gap:8px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;margin-bottom:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.spacer{flex:1}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--bg)}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;white-space:nowrap;position:sticky;top:0;z-index:1}
+tr:last-child td{border-bottom:0}
+.muted{color:var(--muted)}
+td.miss{background:var(--miss)}
+.b0{background:var(--b0);color:var(--muted)}.b1{background:var(--b1)}.b2{background:var(--b2)}.b3{background:var(--b3);color:var(--b3fg)}
+/* filter chips: one style; only the colour changes (grey unless it's a coloured quadrant). Pressing one dims the rest */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;padding:0 12px;border:0;border-radius:999px;background:var(--b0);cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chip:hover{filter:brightness(.95)}
+.chip.b0{color:var(--fg)}.chip.b1{background:var(--b1)}.chip.b2{background:var(--b2)}.chip.b3{background:var(--b3);color:var(--b3fg)}
+.chips.filtering .chip[aria-pressed=false]{opacity:.4}
+.chip[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--fg)}
+.facet-top{display:flex;flex-direction:column;gap:12px;max-width:640px;margin-bottom:16px}
+.matrix{table-layout:fixed}
+.matrix td,.matrix th{text-align:center;vertical-align:middle;border:1px solid var(--bg);padding:6px;background:none}
+.matrix th.lbl{width:28px}
+.matrix td{height:44px;font-weight:600;font-size:14px;transition:opacity .15s}
+.matrix td.dim{opacity:.2}
+.matrix td.b0{background:var(--b0)}.matrix td.b1{background:var(--b1)}.matrix td.b2{background:var(--b2)}.matrix td.b3{background:var(--b3)}
+.matrix .vx{border-left:2px dashed var(--muted)}.matrix .hy td{border-bottom:2px dashed var(--muted)}
+.axis{font-size:12px;font-weight:400;color:var(--muted)}
+.legend{font-size:13px}
+.legend summary{cursor:pointer;font-weight:600}
+.legend dl{margin:8px 0 0}.legend dt{font-weight:600;margin-top:8px}.legend dd{margin:0}
+.legend code{white-space:pre-wrap;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:1px 4px;border-radius:3px}
+.seg{display:inline-flex;gap:2px;padding:2px;background:var(--soft);border:1px solid var(--line);border-radius:7px}
+.seg button{all:unset;cursor:pointer;padding:3px 10px;font-size:12px;border-radius:5px;color:var(--muted)}
+.seg button:hover{color:var(--fg)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--fg);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.weights{display:grid;grid-template-columns:max-content max-content;gap:6px 14px;align-items:center}
+.bar{height:8px;background:var(--b0);border-radius:4px;min-width:80px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:0 7px;margin:1px 2px 1px 0;font-size:12px;white-space:nowrap}
+.warn{color:#b26a00;font-size:12px;cursor:help}
+h3{font-size:14px;margin:24px 0 8px}
+.guide td:nth-child(2){min-width:320px;max-width:560px}
+.lv{margin:4px 0 0;padding:0;list-style:none}.lv li{margin:2px 0}.lv b{font-weight:600;margin-right:4px}
+input[type=search]{font-weight:400;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);min-width:200px}
+input[type=search]:focus{outline:none;border-color:var(--accent)}
+/* editable inventory */
+.ed td{padding:2px 4px;vertical-align:middle}
+.ed input,.ed select{font:inherit;font-size:13px;color:inherit;background:transparent;border:1px solid transparent;border-radius:4px;padding:3px 4px;max-width:100%}
+.ed input:hover,.ed select:hover{border-color:var(--line)}
+.ed input:focus,.ed select:focus{border-color:var(--accent);outline:none;background:var(--bg)}
+.ed input[type=number]{width:96px}
+.ed select option{background:var(--bg);color:var(--fg)}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);width:min(480px,92vw);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.drop{position:relative;display:block;border:2px dashed var(--line);border-radius:8px;padding:28px;text-align:center;cursor:pointer;color:var(--muted)}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--accent);color:var(--fg)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.dlg-row{display:flex;gap:12px;align-items:center;margin:16px 0 0}
+.err{color:#b3261e;font-size:13px;margin:8px 0 0}.err:empty{display:none}
+.del{all:unset;cursor:pointer;color:var(--muted);padding:0 6px}.del:hover{color:var(--b3)}
+@media (max-width:600px){header,nav,main{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="org"></h1>
+  <div class="actions"><button class="btn" data-import>Import CSV</button><button class="btn" id="exportBtn">Export CSV</button></div>
+</header>
+<nav id="tabs" role="tablist"></nav>
+<main id="panel"></main>
+<dialog id="importDlg" aria-labelledby="importTitle">
+  <h2 id="importTitle">Import CSV</h2>
+  <p class="muted">Use the Export CSV format: a header row of field names, an optional description row, then one row per system. Replaces the current systems.</p>
+  <label class="drop" id="drop"><input type="file" accept=".csv,text/csv" id="fileIn"><span>Drop a CSV here, or <u>choose a file</u></span></label>
+  <p id="importMsg" class="err" role="alert"></p>
+  <p class="dlg-row"><button class="btn" data-sample>Load sample data</button><a href="sample-portfolio.csv">View sample CSV</a><span class="spacer"></span><button class="btn" data-close>Close</button></p>
+</dialog>
+
+<!-- DATA: this file's systems, as CSV in the Export CSV format (header row of field names, optional
+     description row, then one row per system). Leave empty to start blank. To start from the sample, paste
+     the sample block below (or sample-portfolio.csv) in here. -->
+<script type="text/csv" id="data"></script>
+
+<!-- SAMPLE: fictional ministry, loaded by Import CSV → Load sample data. Same as sample-portfolio.csv. -->
+<script type="text/csv" id="sample">
+System name,Direct URL,Type,Stack layer,Vendor,Services,Owner,Owner email,Criticality,Classification,Sovereignty risk,Exit difficulty,Internet-facing,Security assessment,Last security review,Support ends,Maintainability risk,Outage hours (past year),Users / year,Meets needs,Accessibility,Annual cost,Contract ends
+The name of the technology system.,Web address people use to reach it. Lets the assessment run automated checks.,"How it's built and run. Custom software: Built for us. SaaS/PaaS: A vendor or another government body runs it for us. COTS: A vendor product we install and run. Low code: Built by staff on a tool like Access, Power Apps or Excel macros. Manual process: Spreadsheets, email, shared drives or paper.","What depends on it. Application: Used directly by people. Platform: Other systems rely on it: identity, data, payments, mapping. Infrastructure: Where systems run or data is stored.",Who supplies or runs it. In-house if we do.,"Services it helps deliver, named with a verb in the user's words, e.g. ""Apply for a fishing licence"". Separate with ;",Accountable for its risks and decisions.,Owner's email.,"What happens if it fails. Critical: Halts core operations, major financial/regulatory harm, or threatens safety. Immediate response, high availability. Major: Disrupts key workflows or large user groups; short-term workarounds tolerable. Moderate: Limited or localized disruption with manageable workarounds. Minor: Minimal impact; can wait for standard support windows.","Most sensitive data it holds (BC Information Security Classification). Public: No harm if released. Protected A: Harm to a person or organization. Protected B: Serious harm. Protected C: Extremely grave harm, e.g. to life or safety.","From a sovereignty assessment: could a foreign government or vendor reach our data, cut off service, or limit our choices? Low: Canadian-controlled, or we hold the keys. Medium: Foreign vendor with little reach into our data. High: Foreign vendor can reach our data or cut off service. Critical: High, with no contractual or technical safeguards.","Time or cost to move to an alternative, whichever is worse. Low: Under 3 months or $50k. Medium: 3–12 months or $50k–$250k. High: 1–2 years or $250k–$1M. Critical: Over 2 years or $1M.",Reachable from the public internet.,Residual risk from the last security assessment (e.g. STRA).,Date of the last security assessment.,When the vendor or platform stops support and security patches.,"How hard it is to support and change. Low: Documented; common skills. Medium: Some gaps in skills or documentation. High: Few people can work on it, or it's poorly documented. Critical: No one available can change it safely, or it's technically impossible to upgrade.",Unplanned downtime in the past 12 months.,"Unique people, public or staff, who use it in a year.","How well it does the job users and the organization need, now and in the near future, counting the workarounds people rely on.",Most severe open accessibility issue. Minor: Inconvenient. Moderate: Some difficulty. Serious: Major barriers. Critical: Blocks some people completely. Unknown: Never checked.,"Yearly total: licences, hosting, support and staff time.",When the current contract or licence term ends.
+Licensing Portal,,Custom software,Application,In-house,Get a fishing licence; Get a hunting licence; Pay a fee or fine,Priya Natarajan,priya.natarajan@lnr.example,Critical,Protected B,Low,High,Y,High,2022-03-15,2027-06-30,High,36,310000,Partly,Serious,420000,
+Licence Registry Database,,COTS,Platform,Oracle,Get a fishing licence; Get a hunting licence,Priya Natarajan,priya.natarajan@lnr.example,Critical,Protected B,Medium,Critical,N,Medium,2021-08-01,2022-03-31,Critical,72,310000,Mostly,Minor,280000,2027-03-31
+Online Payments,,SaaS/PaaS,Platform,PayStream Inc.,Get a fishing licence; Get a hunting licence; Book a campsite; Pay a fee or fine,Daniel Okafor,daniel.okafor@lnr.example,Critical,Protected B,Critical,Medium,Y,Low,2025-10-01,,Low,2,520000,Fully,Moderate,610000,2027-05-31
+Wildfire Reporting App,,Custom software,Application,In-house,Report a wildfire,Marie Tremblay,marie.tremblay@lnr.example,Critical,Protected A,Medium,Low,Y,Low,2026-04-20,,Low,0,45000,Fully,Minor,190000,2028-03-31
+Burn Registration Line,,Manual process,Application,In-house,Register an open burn,Tom Sinclair,tom.sinclair@lnr.example,Major,Protected A,Low,Low,N,,,,High,12,28000,Not at all,Moderate,85000,
+Water Licensing System,,COTS,Application,AquaTrack Systems,Apply for a water licence; Pay a fee or fine,Anika Johal,anika.johal@lnr.example,Major,Protected A,Low,High,Y,High,2023-02-10,2026-09-30,High,40,6000,Partly,Critical,540000,2027-01-31
+Crown Land Tenure Tracker,,Low code,Application,Microsoft Access,Apply to use Crown land,Robert Chen,robert.chen@lnr.example,Major,Protected B,Low,Low,N,,,2025-10-14,Critical,16,40,Partly,Unknown,5000,
+Land & Resource Map Viewer,,COTS,Platform,GeoSphere Corp.,Find land and resource maps; Apply for a water licence; Apply to use Crown land; Get a permit to harvest timber; Report a wildfire,Lena Morrison,lena.morrison@lnr.example,Major,Public,Medium,High,Y,Medium,2024-11-05,2028-12-31,Medium,6,150000,Fully,Serious,380000,2027-08-31
+Enforcement Case Management,,SaaS/PaaS,Application,CaseCloud Inc.,Report a poacher or polluter; Record a field inspection,Marcus Bell,marcus.bell@lnr.example,Critical,Protected C,Critical,High,N,Low,2026-06-12,,Low,3,220,Mostly,Minor,310000,2027-02-28
+Tip Line Inbox,,Manual process,Application,Microsoft,Report a poacher or polluter,Marcus Bell,marcus.bell@lnr.example,Major,Protected B,High,Low,Y,,,,Low,0,9000,Mostly,None,2000,
+Campsite Reservations,,SaaS/PaaS,Application,Outdoorly Ltd.,Book a campsite; Pay a fee or fine,Sophie Laurent,sophie.laurent@lnr.example,Major,Protected A,High,Medium,Y,Medium,2023-09-30,,Medium,30,260000,Not at all,Serious,720000,2027-04-30
+Timber Harvest Permits,,Custom software,Application,In-house (mainframe),Get a permit to harvest timber; Pay a fee or fine,Gordon Pike,gordon.pike@lnr.example,Critical,Protected A,Low,Critical,N,High,2019-05-01,2026-03-31,Critical,96,1800,Partly,Critical,950000,2027-03-31
+Permits Shared Drive,,Manual process,Infrastructure,In-house,Register an open burn; Apply for a water licence; Apply to use Crown land; Get a permit to harvest timber,Anika Johal,anika.johal@lnr.example,Moderate,Protected B,Low,Medium,N,,,,Medium,4,350,Mostly,Unknown,15000,
+Correspondence Tracker,,COTS,Application,Microsoft (SharePoint 2013),Answer a letter to the Minister,Helen Park,helen.park@lnr.example,Moderate,Protected A,Medium,Medium,N,Medium,2020-01-15,2023-04-11,High,20,120,Partly,Moderate,60000,
+FOI Request Tracker,,SaaS/PaaS,Application,Northern Records Co.,Respond to an FOI request,Helen Park,helen.park@lnr.example,Moderate,Protected B,Low,Low,Y,Low,2025-02-01,,Low,1,2400,Fully,Minor,95000,2028-06-30
+Grant Applications Workbook,,Manual process,Application,In-house,Get funding for a wildfire prevention project,Jordan Blake,jordan.blake@lnr.example,Moderate,Protected A,Medium,Low,N,,,,High,0,300,Partly,Serious,3000,
+Microsoft 365,,SaaS/PaaS,Platform,Microsoft,Respond to an FOI request; Answer a letter to the Minister; Get funding for a wildfire prevention project; Report a poacher or polluter,Daniel Okafor,daniel.okafor@lnr.example,Critical,Protected B,High,Critical,Y,Low,2026-06-01,,Low,5,1400,Fully,Minor,1100000,2027-09-30
+Field Inspection Forms,,Manual process,Application,In-house,Record a field inspection; Report a poacher or polluter,Gordon Pike,gordon.pike@lnr.example,Minor,Protected A,Low,Low,N,,,,Medium,0,150,Not at all,Serious,25000,
+Public Sign-in Service,,SaaS/PaaS,Platform,Central IT Agency,Sign in to a ministry service; Get a fishing licence; Get a hunting licence; Book a campsite,Daniel Okafor,daniel.okafor@lnr.example,Critical,Protected A,Low,High,Y,Low,2026-09-15,,Low,4,600000,Mostly,Minor,0,
+Ministry Data Centre,,SaaS/PaaS,Infrastructure,Central IT Agency,Get a fishing licence; Get a hunting licence; Apply for a water licence; Apply to use Crown land; Get a permit to harvest timber; Answer a letter to the Minister,Daniel Okafor,daniel.okafor@lnr.example,Critical,Protected B,Low,Critical,N,Medium,2024-09-01,2027-12-31,Medium,10,1400,Mostly,None,900000,2028-09-30
+Reporting Data Warehouse,,SaaS/PaaS,Platform,Microsoft (Power BI),Report on program performance,Lena Morrison,lena.morrison@lnr.example,Minor,Protected B,High,Medium,N,Medium,2024-01-10,,Low,2,90,Mostly,Moderate,140000,2028-03-31
+Fee Calculator Macro,,Low code,Application,In-house,Pay a fee or fine,,,,Protected A,Low,Low,N,,,,,,,,,,
+Drone Survey Image Store,,SaaS/PaaS,,SkyVault Ltd.,Find land and resource maps; Get a permit to harvest timber,Lena Morrison,lena.morrison@lnr.example,Moderate,,,Medium,,,,,Low,,60,Unknown,Unknown,45000,2027-06-30
+</script>
+
+<script>
+/* =========================================================
+   CONFIG — edit this block to reuse the template
+   ========================================================= */
+const ORG = { name:"Ministry of Lands & Natural Resources", asOf:"2026-12-03" };  // asOf = "today" for date maths
+
+// Most → least critical. Level: Critical 3 … Minor 0
+const CRITICALITY = [
+  {id:"Critical", desc:"Halts core operations, major financial/regulatory harm, or threatens safety. Immediate response, high availability."},
+  {id:"Major",    desc:"Disrupts key workflows or large user groups; short-term workarounds tolerable."},
+  {id:"Moderate", desc:"Limited or localized disruption with manageable workarounds."},
+  {id:"Minor",    desc:"Minimal impact; can wait for standard support windows."},
+];
+// Least → most sensitive (BC Information Security Classification). Level: Public 0 … Protected C 3
+const CLASSIFICATIONS = ["Public","Protected A","Protected B","Protected C"];
+
+/* Fields. desc → one-line meaning; levels → what each option means (only where not obvious).
+   Both show in the Field guide and as the second row of the CSV export.
+   options → dropdown. blank → what an empty value means (so it isn't "missing data").
+   Any other empty value is missing data. */
+const RISK = ["Low","Medium","High","Critical"];
+const FIELDS = [
+  {key:"system", label:"System name", desc:"The name of the technology system."},
+  {key:"url", label:"Direct URL", type:"url", blank:"No URL", desc:"Web address people use to reach it. Lets the assessment run automated checks."},
+  {key:"type", label:"Type", options:["Custom software","SaaS/PaaS","COTS","Low code","Manual process"], desc:"How it's built and run.",
+    levels:[["Custom software","Built for us."],["SaaS/PaaS","A vendor or another government body runs it for us."],["COTS","A vendor product we install and run."],
+            ["Low code","Built by staff on a tool like Access, Power Apps or Excel macros."],["Manual process","Spreadsheets, email, shared drives or paper."]]},
+  {key:"layer", label:"Stack layer", options:["Application","Platform","Infrastructure"], desc:"What depends on it.",
+    levels:[["Application","Used directly by people."],["Platform","Other systems rely on it: identity, data, payments, mapping."],["Infrastructure","Where systems run or data is stored."]]},
+  {key:"vendor", label:"Vendor", desc:"Who supplies or runs it. In-house if we do."},
+  {key:"services", label:"Services", type:"list", desc:"Services it helps deliver, named with a verb in the user's words, e.g. \"Apply for a fishing licence\". Separate with ;"},
+  {key:"owner", label:"Owner", desc:"Accountable for its risks and decisions."},
+  {key:"email", label:"Owner email", desc:"Owner's email."},
+  {key:"criticality", label:"Criticality", options:CRITICALITY.map(c=>c.id), desc:"What happens if it fails.",
+    levels:CRITICALITY.map(c=>[c.id,c.desc])},
+  {key:"classification", label:"Classification", options:CLASSIFICATIONS, desc:"Most sensitive data it holds (BC Information Security Classification).",
+    levels:[["Public","No harm if released."],["Protected A","Harm to a person or organization."],["Protected B","Serious harm."],["Protected C","Extremely grave harm, e.g. to life or safety."]]},
+  {key:"sovereigntyRisk", label:"Sovereignty risk", options:RISK, desc:"From a sovereignty assessment: could a foreign government or vendor reach our data, cut off service, or limit our choices?",
+    levels:[["Low","Canadian-controlled, or we hold the keys."],["Medium","Foreign vendor with little reach into our data."],["High","Foreign vendor can reach our data or cut off service."],["Critical","High, with no contractual or technical safeguards."]]},
+  {key:"exitDifficulty", label:"Exit difficulty", options:RISK, desc:"Time or cost to move to an alternative, whichever is worse.",
+    levels:[["Low","Under 3 months or $50k."],["Medium","3–12 months or $50k–$250k."],["High","1–2 years or $250k–$1M."],["Critical","Over 2 years or $1M."]]},
+  {key:"internetFacing", label:"Internet-facing", type:"bool", desc:"Reachable from the public internet."},
+  {key:"securityRisk", label:"Security assessment", options:RISK, blank:"Not assessed", desc:"Residual risk from the last security assessment (e.g. STRA)."},
+  {key:"securityReview", label:"Last security review", type:"date", blank:"Never reviewed", desc:"Date of the last security assessment."},
+  {key:"supportEnd", label:"Support ends", type:"date", blank:"No end date known", desc:"When the vendor or platform stops support and security patches."},
+  {key:"maintainability", label:"Maintainability risk", options:RISK, desc:"How hard it is to support and change.",
+    levels:[["Low","Documented; common skills."],["Medium","Some gaps in skills or documentation."],["High","Few people can work on it, or it's poorly documented."],["Critical","No one available can change it safely, or it's technically impossible to upgrade."]]},
+  {key:"outageHours", label:"Outage hours (past year)", type:"num", desc:"Unplanned downtime in the past 12 months."},
+  {key:"annualUsers", label:"Users / year", type:"num", desc:"Unique people, public or staff, who use it in a year."},
+  {key:"meetsNeeds", label:"Meets needs", options:["Fully","Mostly","Partly","Not at all","Unknown"],
+    desc:"How well it does the job users and the organization need, now and in the near future, counting the workarounds people rely on."},
+  {key:"accessibility", label:"Accessibility", options:["None","Minor","Moderate","Serious","Critical","Unknown"], desc:"Most severe open accessibility issue.",
+    levels:[["Minor","Inconvenient."],["Moderate","Some difficulty."],["Serious","Major barriers."],["Critical","Blocks some people completely."],["Unknown","Never checked."]]},
+  {key:"annualCost", label:"Annual cost", type:"money", desc:"Yearly total: licences, hosting, support and staff time."},
+  {key:"contractEnd", label:"Contract ends", type:"date", blank:"No contract", desc:"When the current contract or licence term ends."},
+];
+
+/* Shared 0–3 scales. Every axis combines its criteria with agg():
+   round((weighted mean + max) ÷ 2) — one severe criterion dominates, but having several still counts. */
+const LVL = {
+  risk:  {Low:0, Medium:1, High:2, Critical:3},
+  needs: {Fully:0, Mostly:1, Unknown:1, Partly:2, "Not at all":3},
+  a11y:  {None:0, Minor:0, Moderate:1, Unknown:1, Serious:2, Critical:3},
+  layer: {Application:0, Platform:2, Infrastructure:3},
+};
+const reach = s => { const u=s.annualUsers; return u>=1e5?3 : u>=1e4?2 : u>=500?1 : 0; };
+const AGG = "round((mean + max) ÷ 2) of:";
+const TXT = {
+  risk:  "Low 0, Medium 1, High 2, Critical 3",
+  crit:  "criticality: Minor 0, Moderate 1, Major 2, Critical 3",
+  cls:   "classification: Public 0, Protected A 1, B 2, C 3",
+  layer: "stack layer: Application 0, Platform 2, Infrastructure 3   — others depend on it",
+  reach: "reach: users/yr 500+ → 1, 10k+ → 2, 100k+ → 3",
+  needs: "meets needs: Fully 0, Mostly 1, Unknown 1, Partly 2, Not at all 3",
+};
+// Criteria shared by several axes: [value 0–3, reason]
+const C = {
+  crit:  s=>[crit(s), s.criticality],
+  cls:   s=>[cls(s), s.classification],
+  layer: s=>[LVL.layer[s.layer]??0, s.layer],
+  reach: s=>[reach(s), `${fmtNum(s.annualUsers)} users`],
+  needs: s=>[LVL.needs[s.meetsNeeds]??1, `Meets needs: ${s.meetsNeeds}`],
+  exit:  s=>[LVL.risk[s.exitDifficulty], `${s.exitDifficulty} exit difficulty`],
+};
+
+/* Facets. Every facet scores two axes, 0–3:
+     Exposure — how bad or how near the problem is
+     Impact   — how much it matters if it goes wrong
+   Score = Exposure × Impact (0–9). An axis ≥ 2 counts as "high" for the quadrants.
+   quadrants → labels, keyed {exposure}{impact}: hh, lh, hl, ll (h = high, l = low)
+   needs   → fields that must be filled in, or the axis is not scored
+   formula → shown in the legend; fn returns [value, reasons]. Keep them in sync. */
+const FACETS = [
+  {id:"cyber", label:"Cybersecurity", q:"Which systems are most likely to be breached, and would hurt most if they were?",
+    uses:["internetFacing","securityRisk","securityReview","supportEnd","classification","criticality","layer"],
+    exposure:{needs:["internetFacing"],
+      formula:`${AGG}\nassessed risk: ${TXT.risk}, Not assessed 3\n`+
+              "review age: < 1 yr 0, 1–3 yrs 1, 3–5 yrs 2, 5+ yrs or never 3\n"+
+              "internet-facing: No 0, Yes 2\nsupport: ends within 12 mo 1, already ended 3",
+      fn:s=>{const y=yearsSince(s.securityReview), m=monthsTo(s.supportEnd);
+        return agg([[s.securityRisk?LVL.risk[s.securityRisk]:3, s.securityRisk?`${s.securityRisk} assessed risk`:"Not assessed"],
+          [y<1?0:y<3?1:y<5?2:3, s.securityReview?`Reviewed ${Math.floor(y)}+ yrs ago`:"Never reviewed"],
+          [s.internetFacing?2:0, "Internet-facing"],
+          [m<0?3:m<=12?1:0, m<0?"Out of support":`Support ends ${s.supportEnd}`]]);}},
+    impact:{needs:["classification","criticality","layer"], formula:`${AGG}\n${TXT.cls}\n${TXT.crit}\n${TXT.layer}`,
+      fn:s=>agg([C.cls(s), C.crit(s), C.layer(s)])},
+    quadrants:{hh:"Urgent priority", lh:"Plan remediation", hl:"Manage", ll:"De-prioritize"},
+  },
+  {id:"sovereignty", label:"Digital sovereignty", q:"Where could a foreign government or vendor take control of our data or service, and how stuck are we?",
+    uses:["sovereigntyRisk","exitDifficulty","classification","criticality","layer"],
+    exposure:{needs:["sovereigntyRisk","exitDifficulty"],
+      formula:`sovereignty risk + 1 if exit difficulty is High or Critical   (max 3)\nsovereignty risk: ${TXT.risk}`,
+      fn:s=>{const r=LVL.risk[s.sovereigntyRisk], hard=LVL.risk[s.exitDifficulty]>=2, w=[];
+        if(r) w.push(`${s.sovereigntyRisk} sovereignty risk`); if(hard) w.push(`${s.exitDifficulty} exit difficulty`);
+        return [cap(r+(hard?1:0)), w];}},
+    impact:{needs:["classification","criticality","layer"],
+      formula:`${AGG.replace("mean","weighted mean")}\n${TXT.cls}   — counts double: data is what's exposed\n${TXT.crit}\n${TXT.layer}`,
+      fn:s=>agg([[...C.cls(s),2], C.crit(s), C.layer(s)])},
+    quadrants:{hh:"Sensitive, high risk", lh:"Sensitive, low risk", hl:"Not sensitive, high risk", ll:"Not sensitive, low risk"},
+  },
+  {id:"legacy", label:"Legacy migration", q:"Which systems are wearing out, and would hurt most if they failed?",
+    uses:["supportEnd","maintainability","outageHours","meetsNeeds","criticality","annualUsers","layer","exitDifficulty"],
+    exposure:{needs:["maintainability","outageHours","meetsNeeds"],
+      formula:`${AGG}\nsupport: ended 3, ends within 12 mo 2, within 36 mo 1, later or none 0\n`+
+              `maintainability: ${TXT.risk}\noutage hours (past yr): 0 → 0, < 8 → 1, < 24 → 2, 24+ → 3\n${TXT.needs}`,
+      fn:s=>{const m=monthsTo(s.supportEnd), h=s.outageHours;
+        return agg([[m<0?3:m<=12?2:m<=36?1:0, m<0?"Out of support":`Support ends ${s.supportEnd}`],
+          [LVL.risk[s.maintainability], `${s.maintainability} maintainability risk`],
+          [h>=24?3:h>=8?2:h>0?1:0, `${fmtNum(h)} h outages`],
+          C.needs(s)]);}},
+    impact:{needs:["criticality","annualUsers","layer","exitDifficulty"],
+      formula:`${AGG}\n${TXT.crit}\n${TXT.reach}\n${TXT.layer}\nexit difficulty: ${TXT.risk}   — harder to replace`,
+      fn:s=>agg([C.crit(s), C.reach(s), C.layer(s), C.exit(s)])},
+    quadrants:{hh:"Fragile, critical impact", lh:"Healthy, critical impact", hl:"Fragile, low impact", ll:"Healthy, low impact"},
+  },
+  {id:"users", label:"Value to users", q:"Where are many people, or essential work, poorly served?",
+    uses:["meetsNeeds","accessibility","type","annualUsers","criticality"],
+    exposure:{needs:["meetsNeeds","accessibility","type"],
+      formula:`${AGG}\n${TXT.needs}\naccessibility: None/Minor 0, Moderate 1, Unknown 1, Serious 2, Critical 3\nmanual process: No 0, Yes 2`,
+      fn:s=>agg([C.needs(s), [LVL.a11y[s.accessibility]??1, `${s.accessibility} accessibility issues`], [s.type==="Manual process"?2:0, "Manual process"]])},
+    impact:{needs:["annualUsers","criticality"], formula:`${AGG}\n${TXT.reach}\n${TXT.crit}`,
+      fn:s=>agg([C.reach(s), C.crit(s)])},
+    quadrants:{hh:"Critical, needs unmet", lh:"Critical, needs met", hl:"Unimportant, needs unmet", ll:"Unimportant, needs met"},
+  },
+  {id:"money", label:"Value for money", q:"Which big or poor-value contracts are coming up for a decision soon?",
+    uses:["contractEnd","annualCost","annualUsers","meetsNeeds"],
+    exposure:{needs:[],
+      formula:"contract ends in ≤ 6 mo → 3, ≤ 12 mo → 2, ≤ 24 mo → 1, later or no contract → 0   — how soon we re-commit",
+      fn:s=>{const m=monthsTo(s.contractEnd); return [m<=6?3:m<=12?2:m<=24?1:0, [s.contractEnd?`Ends ${s.contractEnd}`:"No contract"]];}},
+    impact:{needs:["annualCost","annualUsers","meetsNeeds"],
+      formula:"round(log₁₀(annual cost ÷ $10k)) + 1 if over $100 per useful user   (0–3)   — $100k → 1, $1M → 2\n"+
+              "useful users = users/yr × fit   fit: Fully 1, Mostly ¾, Unknown ¾, Partly ½, Not at all ¼",
+      fn:s=>{const c=s.annualCost||0, fit={Fully:1,Mostly:.75,Unknown:.75,Partly:.5,"Not at all":.25}[s.meetsNeeds]??.75,
+          useful=s.annualUsers*fit, cpu=c>0?c/Math.max(useful,1):0;
+        return [cap((c>0?Math.round(Math.log10(c/1e4)):0)+(cpu>100?1:0)), [`$${fmtNum(c)}/yr`, `$${fmtNum(Math.round(cpu))} per useful user`]];}},
+    quadrants:{hh:"High value, contract ending", lh:"High value, locked in", hl:"Low value, contract ending", ll:"Low value, locked in"},
+    extra:{label:"Decide by", hint:"Contract end − 6 months procurement lead time",
+      value:s=>{ if(!s.contractEnd) return ""; const d=addMonths(s.contractEnd,-6); return new Date(d)<AS_OF ? `${d} · overdue` : d; }},
+    sort:(a,b)=>monthsTo(a.contractEnd)-monthsTo(b.contractEnd),
+  },
+];
+
+/* Overall priority: a grid of how much a system matters now (weighted facet scores)
+   against how easy it is to change. Quadrant keys: {priority}{ease}. */
+const OVERALL = {
+  q:"Set how much each facet matters now. Then: what should we act on, and how hard is the change?",
+  axes:["Priority","Ease of change"],
+  quadrants:{hh:"Quick wins", hl:"Priority projects", lh:"Manage", ll:"Deprioritize"},
+  band:{formula:"priority 67+ → 3, 44+ → 2, 22+ → 1, else 0   — i.e. an average facet score of 6, 4, 2",
+    fn:p=>p>=67?3 : p>=44?2 : p>=22?1 : 0},
+  ease:{needs:["exitDifficulty"], formula:"exit difficulty, reversed: Low 3, Medium 2, High 1, Critical 0",
+    fn:s=>[3-LVL.risk[s.exitDifficulty], [`${s.exitDifficulty} exit difficulty`]]},
+};
+const PRESETS = {
+  "Balanced":       {cyber:2,sovereignty:2,legacy:2,users:2,money:2},
+  "Security first": {cyber:3,sovereignty:1,legacy:2,users:1,money:1},
+  "Sovereignty":    {cyber:2,sovereignty:3,legacy:1,users:1,money:0},
+  "Legacy first":   {cyber:2,sovereignty:1,legacy:3,users:1,money:1},
+  "User-centred":   {cyber:1,sovereignty:0,legacy:1,users:3,money:1},
+  "Cost pressure":  {cyber:1,sovereignty:0,legacy:2,users:2,money:3},
+};
+
+/* =========================================================
+   ENGINE — generic; no edits needed to reuse
+   ========================================================= */
+const AS_OF = new Date(ORG.asOf);
+const SAVE_KEY = "portfolio:" + location.pathname, WEIGHTS_KEY = "portfolio-weights:" + location.pathname;   // per file
+function monthsTo(d){ return d ? (new Date(d)-AS_OF)/2.63e9 : Infinity; }
+function yearsSince(d){ return d ? (AS_OF-new Date(d))/3.156e10 : Infinity; }
+function addMonths(d,n){ const x=new Date(d); x.setMonth(x.getMonth()+n); return x.toISOString().slice(0,10); }
+function crit(s){ const i=CRITICALITY.findIndex(c=>c.id===s.criticality); return i<0?0:CRITICALITY.length-1-i; }
+function cls(s){ return Math.max(0, CLASSIFICATIONS.indexOf(s.classification)); }
+function cap(v){ return Math.max(0, Math.min(3, v)); }
+// Combine 0–3 criteria [value, reason, weight?] → [round((weighted mean + max) ÷ 2), reasons for non-zero criteria]
+function agg(parts){
+  const w = parts.reduce((a,p)=>a+(p[2]??1),0), mean = parts.reduce((a,p)=>a+p[0]*(p[2]??1),0)/w;
+  return [Math.round((mean+Math.max(...parts.map(p=>p[0])))/2), parts.filter(p=>p[0]>0).map(p=>p[1])];
+}
+function fmtNum(n){ return (n||0).toLocaleString("en-CA"); }
+const isBlank = v => v==null || v==="" || (Array.isArray(v) && !v.length);
+const fieldBy = Object.fromEntries(FIELDS.map(f=>[f.key,f]));
+const labelOf = k => fieldBy[k]?.label || k;
+const fullDesc = f => [f.desc, ...(f.levels||[]).map(([k,d])=>`${k}: ${d}`)].filter(Boolean).join(" ");
+
+const esc = v => String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Quadrants. Key = {exposure high/low}{impact high/low}; an axis ≥ 2 is high.
+const QUADS = [
+  {k:"hh", cls:"b3", d:"High exposure · high impact"},
+  {k:"hl", cls:"b2", d:"High exposure · low impact"},
+  {k:"lh", cls:"b1", d:"Low exposure · high impact"},
+  {k:"ll", cls:"b0", d:"Low exposure · low impact"},
+];
+const quadOf = (x,y) => (x>=2?"h":"l")+(y>=2?"h":"l");
+const quadCls = k => QUADS.find(q=>q.k===k).cls;
+const scoreTxt = r => r.score==null
+  ? `<span class="muted" title="Not enough data — missing ${esc(r.miss.map(labelOf).join(", "))}">?</span>`
+  : `<span title="Exposure ${r.x} × Impact ${r.y}">${r.score}</span>`;
+const critIdx = id => { const i=CRITICALITY.findIndex(c=>c.id===id); return i<0?CRITICALITY.length:i; };
+const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}, del(k){try{localStorage.removeItem(k)}catch{}}};
+
+/* ---------- Data ---------- */
+function norm(f,v){
+  if(f.type==="bool"){ if(v===true||v===false) return v;
+    const t=String(v??"").trim(); return t==="" ? null : /^(y|yes|true|1)$/i.test(t); }
+  if(f.type==="list") return Array.isArray(v) ? v : String(v??"").split(";").map(x=>x.trim()).filter(Boolean);
+  if(f.type==="num"||f.type==="money"){ const t=String(v??"").replace(/[$,\s]/g,""); if(t==="") return null; const n=Number(t); return isNaN(n)?null:n; }
+  return String(v??"").trim();
+}
+function axis(ax,s){
+  const miss = (ax.needs||[]).filter(k=>isBlank(s[k]));
+  if(miss.length) return {v:null, why:[], miss};
+  const [v,why] = ax.fn(s); return {v, why, miss:[]};
+}
+function score(s){
+  s.missing = FIELDS.filter(f=>!f.blank && isBlank(s[f.key])).map(f=>f.key);
+  s.f = {};
+  FACETS.forEach(fc=>{
+    const x=axis(fc.exposure,s), y=axis(fc.impact,s);
+    s.f[fc.id] = {x:x.v, y:y.v, xWhy:x.why, yWhy:y.why, xMiss:x.miss, yMiss:y.miss,
+      miss:[...new Set([...x.miss,...y.miss])], score:(x.v==null||y.v==null) ? null : x.v*y.v};
+  });
+}
+let nextId = 0;
+function makeRow(r){ const s={id:nextId++}; FIELDS.forEach((f,j)=>s[f.key]=norm(f, Array.isArray(r)?r[j]:r?.[f.key])); score(s); return s; }
+/* ---------- CSV ---------- */
+function parseCSV(text){
+  text = text.replace(/^\uFEFF/,"");
+  const first = text.split("\n")[0], delim = (first.match(/;/g)||[]).length > (first.match(/,/g)||[]).length ? ";" : ",";
+  const rows=[]; let row=[], cell="", quoted=false;
+  for(let i=0;i<text.length;i++){ const c=text[i];
+    if(quoted){ if(c!=='"') cell+=c; else if(text[i+1]==='"'){ cell+='"'; i++; } else quoted=false; }
+    else if(c==='"') quoted=true;
+    else if(c===delim){ row.push(cell); cell=""; }
+    else if(c==="\n"||c==="\r"){ if(c==="\r"&&text[i+1]==="\n") i++; row.push(cell); rows.push(row); row=[]; cell=""; }
+    else cell+=c; }
+  if(cell!==""||row.length){ row.push(cell); rows.push(row); }
+  return rows.filter(r=>r.some(c=>c.trim()!==""));
+}
+// Columns match by field name, in any order. Skips the description row. → {rows, ignored, ok}
+function fromCSV(text){
+  const [head=[], ...body] = parseCSV(text);
+  const cols = head.map(h=>{ const t=h.trim().toLowerCase(); return FIELDS.find(f=>f.label.toLowerCase()===t); });
+  const isDesc = r => { const v=cols.map((f,i)=>[f,(r[i]||"").trim()]).filter(([f,x])=>f&&x);
+    return v.length && v.filter(([f,x])=>x.startsWith(f.desc)).length*2 >= v.length; };
+  if(body.length && isDesc(body[0])) body.shift();
+  return {ok: cols.some(f=>f?.key==="system"), ignored: head.filter((h,i)=>!cols[i] && h.trim()),
+    rows: body.map(r=>Object.fromEntries(cols.map((f,i)=>[f?.key, r[i]]).filter(([k])=>k)))};
+}
+
+/* ---------- Startup: saved browser edits → this file's DATA block → blank ---------- */
+const FILE_CSV = document.getElementById("data").textContent.trim();
+const SAMPLE_CSV = document.getElementById("sample").textContent;
+const fileHash = [...FILE_CSV].reduce((h,c)=>(h*31+c.charCodeAt(0))|0, 0);   // spots a regenerated file
+const fileRows = () => FILE_CSV ? fromCSV(FILE_CSV).rows : [];
+function save(){ store.set(SAVE_KEY, {file:fileHash, rows:DATA.map(s=>Object.fromEntries(FIELDS.map(f=>[f.key,s[f.key]])))}); }
+const saved = store.get(SAVE_KEY, null);
+const useSaved = Array.isArray(saved?.rows) && (saved.file===fileHash ||
+  !confirm("This file's data has changed since you last edited it in this browser.\n\nOK: load the file's data.\nCancel: keep your edits."));
+let DATA = (useSaved ? saved.rows : fileRows()).map(makeRow);
+
+/* ---------- Tabs ---------- */
+const TABS = [{id:"data",label:"Inventory"}, ...FACETS.map(f=>({id:f.id,label:f.label})), {id:"priority",label:"Overall priority"}];
+let tab = TABS.some(t=>t.id===location.hash.slice(1)) ? location.hash.slice(1) : "data";
+function renderTabs(){
+  document.getElementById("tabs").innerHTML = TABS.map(t=>`<button role="tab" aria-selected="${t.id===tab}" data-tab="${t.id}">${esc(t.label)}</button>`).join("");
+}
+document.getElementById("tabs").onclick = ev=>{const b=ev.target.closest("[data-tab]"); if(b){tab=b.dataset.tab; try{history.replaceState(null,"","#"+tab)}catch{} render();}};
+function render(){
+  renderTabs();
+  document.getElementById("panel").innerHTML = tab==="data" ? viewData() : tab==="priority" ? viewPriority() : viewFacet(FACETS.find(f=>f.id===tab));
+}
+
+/* ---------- Read-only cell ---------- */
+const cell = (s,f) => {
+  const v = s[f.key];
+  if(isBlank(v)) return f.blank ? `<span class="muted">${esc(f.blank)}</span>` : `<span class="muted">—</span>`;
+  if(f.type==="bool") return v ? "Yes" : "No";
+  if(f.type==="list") return `<span class="tags">${v.map(x=>`<span>${esc(x)}</span>`).join("")}</span>`;
+  if(f.type==="num") return fmtNum(v);
+  if(f.type==="money") return "$"+fmtNum(v);
+  if(f.key==="email") return `<a href="mailto:${esc(v)}">${esc(v)}</a>`;
+  if(f.type==="url") return `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>`;
+  return esc(v);
+};
+const missCls = (s,f) => !f.blank && isBlank(s[f.key]) ? "miss" : "";
+
+/* ---------- Inventory (editable) ---------- */
+let query = "", invFilter = null, notice = "";  // null | "owner" | "missing"
+function editor(s,f){
+  const a = `data-edit="${s.id}|${f.key}" aria-label="${esc(f.label)}" title="${esc(f.desc||"")}"`, v = s[f.key];
+  if(f.type==="bool" || f.options){
+    const cur = f.type==="bool" ? (v==null?"":v?"Y":"N") : (v??"");
+    let opts = f.type==="bool" ? [["Y","Yes"],["N","No"]] : f.options.map(o=>[o,o]);
+    if(cur && !opts.some(o=>o[0]===cur)) opts = [[cur,cur],...opts];
+    return `<select ${a}><option value="">${esc(f.blank||"—")}</option>${opts.map(([k,l])=>`<option value="${esc(k)}"${k===cur?" selected":""}>${esc(l)}</option>`).join("")}</select>`;
+  }
+  if(f.type==="date") return `<input type="date" ${a} value="${esc(v)}">`;
+  if(f.type==="url") return `<input type="url" ${a} value="${esc(v)}" size="28" placeholder="${esc(f.blank)}">`;
+  if(f.type==="num"||f.type==="money") return `<input type="number" min="0" step="any" ${a} value="${v??""}" placeholder="—">`;
+  const t = f.type==="list" ? v.join("; ") : (v??"");
+  return `<input ${a} value="${esc(t)}" size="${Math.max(8,Math.min(48,String(t).length+1))}" placeholder="${esc(f.blank||"—")}">`;
+}
+const noOwner = () => DATA.filter(s=>isBlank(s.owner)).length;
+const withMissing = () => DATA.filter(s=>s.missing.length).length;
+function viewData(){
+  const q = query.toLowerCase();
+  const rows = DATA.filter(s=>
+    (!q || FIELDS.some(f=>String(s[f.key]??"").toLowerCase().includes(q))) &&
+    (invFilter!=="owner" || isBlank(s.owner)) &&
+    (invFilter!=="missing" || s.missing.length));
+  return `<div class="toolbar">
+    <input type="search" id="search" placeholder="Filter…" value="${esc(query)}">
+    <span class="chips${invFilter?" filtering":""}">
+      <button class="chip" data-inv="owner" aria-pressed="${invFilter==="owner"}">No owner (<span id="cOwner">${noOwner()}</span>)</button>
+      <button class="chip" data-inv="missing" aria-pressed="${invFilter==="missing"}">Missing data (<span id="cMissing">${withMissing()}</span>)</button>
+    </span>
+    <span class="spacer"></span>
+    <button class="btn" data-add>+ Add system</button>
+    <button class="btn" data-reset title="Discard edits made in this browser and reload this file's data">Reset</button>
+  </div>
+  <div class="wrap"><table class="ed">
+    <thead><tr><th></th>${FIELDS.map(f=>`<th title="${esc(f.desc)}">${esc(f.label)}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(s=>`<tr><td><button class="del" data-del="${s.id}" title="Delete row" aria-label="Delete ${esc(s.system)}">×</button></td>${FIELDS.map(f=>`<td class="${missCls(s,f)}">${editor(s,f)}</td>`).join("")}</tr>`).join("")
+      || `<tr><td colspan="${FIELDS.length+1}" class="muted">${DATA.length ? "No matching systems" : `No systems yet. <button class="btn" data-add>+ Add system</button> or <button class="btn" data-import>Import CSV</button> your own data or the sample.`}</td></tr>`}</tbody>
+  </table></div>
+  ${notice?`<p class="muted" role="status">${esc(notice)}</p>`:""}
+  <h3>Field guide</h3>
+  <div class="wrap"><table class="guide">
+    <thead><tr><th>Field</th><th>What it means</th><th>If blank</th><th>Required by</th><th>Also used by</th></tr></thead>
+    <tbody>${FIELDS.map(f=>{
+      const needed = FACETS.filter(fc=>[...fc.exposure.needs,...fc.impact.needs].includes(f.key)).map(fc=>fc.label);
+      if(OVERALL.ease.needs.includes(f.key)) needed.push("Overall priority");
+      const used = FACETS.filter(fc=>fc.uses.includes(f.key) && !needed.includes(fc.label)).map(fc=>fc.label);
+      const lv = f.levels ? `<ul class="lv">${f.levels.map(([k,d])=>`<li><b>${esc(k)}</b> ${esc(d)}</li>`).join("")}</ul>` : "";
+      return `<tr><td><b>${esc(f.label)}</b></td><td>${esc(f.desc)}${lv}</td><td class="muted">${esc(f.blank||"Missing data")}</td><td>${esc(needed.join(", "))}</td><td class="muted">${esc(used.join(", "))}</td></tr>`;}).join("")}</tbody>
+  </table></div>`;
+}
+document.addEventListener("input", ev=>{
+  if(ev.target.id==="search"){ query=ev.target.value; const pos=ev.target.selectionStart; render(); const el=document.getElementById("search"); el.focus(); el.setSelectionRange(pos,pos); }
+});
+document.addEventListener("change", ev=>{
+  const el = ev.target.closest("[data-edit]"); if(!el) return;
+  const [id,key] = el.dataset.edit.split("|"), s = DATA.find(x=>x.id===+id), f = fieldBy[key];
+  const raw = f.type==="bool" ? (el.value===""?null:el.value==="Y") : el.value;
+  s[key] = norm(f, raw); score(s); save();
+  el.closest("td").className = missCls(s,f);
+  document.getElementById("cOwner").textContent = noOwner();
+  document.getElementById("cMissing").textContent = withMissing();
+});
+
+/* ---------- Quadrant chips + grid (shared by facets and Overall priority) ---------- */
+let quadFilter = null, legendOpen = false;   // quadFilter: {view, q} where q is a QUADS key or "u" (not enough data)
+const hasXY = r => r.x!=null && r.y!=null;
+function quadGrid(view, quadrants, all, [xl,yl]=["Exposure","Impact"]){
+  const scored = all.filter(a=>hasXY(a.r));
+  const qf = quadFilter?.view===view ? quadFilter.q : null;
+  const keep = a => qf==null || (qf==="u" ? !hasXY(a.r) : hasXY(a.r) && quadOf(a.r.x,a.r.y)===qf);
+  const chips = [...QUADS.map(q=>({q:q.k, cls:q.cls, label:quadrants[q.k], n:scored.filter(a=>quadOf(a.r.x,a.r.y)===q.k).length})),
+    {q:"u", cls:"", label:"Not enough data", n:all.length-scored.length}]
+    .map(o=>`<button class="chip ${o.cls}" data-quad="${o.q}" aria-pressed="${qf===o.q}">${esc(o.label)} (${o.n})</button>`).join("");
+  const matrix = `<table class="matrix">
+    ${[3,2,1,0].map(y=>`<tr class="${y===2?"hy":""}">${y===3?`<th rowspan="4" class="axis lbl" style="writing-mode:vertical-rl;transform:rotate(180deg)">${esc(yl)} →</th>`:""}<th class="muted lbl">${y}</th>${[0,1,2,3].map(x=>{
+      const n = scored.filter(a=>a.r.x===x && a.r.y===y).length, k = quadOf(x,y);
+      return `<td class="${quadCls(k)}${x===2?" vx":""}${qf!=null&&k!==qf?" dim":""}" title="${esc(quadrants[k])}">${n||""}</td>`;}).join("")}</tr>`).join("")}
+    <tr><th class="lbl"></th><th class="lbl"></th>${[0,1,2,3].map(x=>`<th class="muted">${x}</th>`).join("")}</tr>
+    <tr><th class="lbl"></th><th class="lbl"></th><th colspan="4" class="axis">${esc(xl)} →</th></tr></table>`;
+  return {keep, chips:`<div class="row"><div class="chips${qf!=null?" filtering":""}">${chips}</div></div>`, matrix:`<div class="card">${matrix}</div>`};
+}
+const legendBox = items => `<details class="card legend" data-legend ${legendOpen?"open":""}><summary>How it's scored</summary><dl>
+  ${items.map(([t,f,needs])=>`<dt>${esc(t)}</dt><dd><code>${esc(f)}</code>${needs?.length?`<div class="muted">Needs: ${esc(needs.map(labelOf).join(", "))}</div>`:""}</dd>`).join("")}</dl></details>`;
+const axisCell = (v,why,miss) => v==null
+  ? `<span class="muted">? needs ${esc(miss.map(labelOf).join(", "))}</span>`
+  : `<b>${v}</b> <span class="muted">${esc(why.join(", "))}</span>`;
+const ownerCell = s => !s.owner ? `<span class="muted">No owner</span>` : s.email ? `<a href="mailto:${esc(s.email)}">${esc(s.owner)}</a>` : esc(s.owner);
+
+/* ---------- Facet ---------- */
+function viewFacet(fc){
+  const all = DATA.map(s=>({s, r:s.f[fc.id]}));
+  const g = quadGrid(fc.id, fc.quadrants, all);
+  const rows = all.filter(g.keep)
+    .sort((a,b)=>(b.r.score??-1)-(a.r.score??-1) || (fc.sort?fc.sort(a.s,b.s):0) || (b.r.y??-1)-(a.r.y??-1) || critIdx(a.s.criticality)-critIdx(b.s.criticality));
+  const legend = legendBox([["Exposure",fc.exposure.formula,fc.exposure.needs],["Impact",fc.impact.formula,fc.impact.needs],["Score","Exposure × Impact"],
+    ...(fc.extra?[[fc.extra.label,fc.extra.hint]]:[])]);
+  const cols = FIELDS.filter(x=>fc.uses.includes(x.key) && !["criticality","classification"].includes(x.key));
+  const ncols = 5 + cols.length + (fc.extra?1:0);
+  return `<h2>${esc(fc.label)}</h2><p class="q">${esc(fc.q)}</p>
+  ${g.chips}<div class="facet-top">${g.matrix}${legend}</div>
+  <div class="wrap"><table>
+    <thead><tr><th>Score</th><th>${esc(labelOf("system"))}</th>${fc.extra?`<th>${esc(fc.extra.label)}</th>`:""}<th>Exposure</th><th>Impact</th>${cols.map(x=>`<th>${esc(x.label)}</th>`).join("")}<th>Owner</th></tr></thead>
+    <tbody>${rows.map(({s,r})=>`<tr><td>${scoreTxt(r)}</td><td><b>${esc(s.system)}</b></td>
+      ${fc.extra?`<td style="white-space:nowrap">${esc(fc.extra.value(s))||`<span class="muted">—</span>`}</td>`:""}
+      <td>${axisCell(r.x,r.xWhy,r.xMiss)}</td><td>${axisCell(r.y,r.yWhy,r.yMiss)}</td>
+      ${cols.map(x=>`<td class="${missCls(s,x)}">${cell(s,x)}</td>`).join("")}<td>${ownerCell(s)}</td></tr>`).join("")
+      || `<tr><td colspan="${ncols}" class="muted">No matching systems</td></tr>`}</tbody>
+  </table></div>`;
+}
+document.addEventListener("toggle", ev=>{ if(ev.target.matches?.("[data-legend]")) legendOpen = ev.target.open; }, true);
+
+/* ---------- Overall priority ---------- */
+const WLABELS = ["Off","Low","Med","High"];
+let weights = {...PRESETS.Balanced, ...store.get(WEIGHTS_KEY,{})};
+// Uses only facets that are weighted AND scored for this system; flags when some are missing.
+function priority(s){
+  let num=0, den=0; const gaps=[];
+  FACETS.forEach(f=>{ const w=weights[f.id]||0; if(!w) return; const sc=s.f[f.id].score;
+    if(sc==null){ gaps.push(f.label); return; } num+=w*sc; den+=w*9; });
+  return {p: den ? Math.round(num/den*100) : null, gaps};
+}
+function driver(s){
+  const top = FACETS.filter(f=>weights[f.id] && s.f[f.id].score!=null).map(f=>({f,v:weights[f.id]*s.f[f.id].score})).sort((a,b)=>b.v-a.v)[0];
+  if(!top || !top.v) return `<span class="muted">—</span>`;
+  const r = s.f[top.f.id];
+  return `${esc(top.f.label)}: ${esc(top.f.quadrants[quadOf(r.x,r.y)])}`;
+}
+const bar = pr => pr.p==null
+  ? `<span class="muted">? no weighted facet scored</span>`
+  : `<div style="display:flex;gap:8px;align-items:center"><div class="bar" style="flex:1"><i style="width:${pr.p}%"></i></div><b>${pr.p}</b>${pr.gaps.length?` <span class="warn" title="Not scored for: ${esc(pr.gaps.join(", "))}">⚠</span>`:""}</div>`;
+function viewPriority(){
+  const all = DATA.map(s=>{ const pr=priority(s), e=axis(OVERALL.ease,s);
+    return {s, pr, r:{x: pr.p==null ? null : OVERALL.band.fn(pr.p), y:e.v, yWhy:e.why, yMiss:e.miss}}; });
+  const g = quadGrid("priority", OVERALL.quadrants, all, OVERALL.axes);
+  const order = ["hh","hl","lh","ll"], qi = a => hasXY(a.r) ? order.indexOf(quadOf(a.r.x,a.r.y)) : 9;
+  const rows = all.filter(g.keep).sort((a,b)=>qi(a)-qi(b) || (b.pr.p??-1)-(a.pr.p??-1) || (b.r.y??-1)-(a.r.y??-1));
+  const controls = `<div class="card"><div class="weights">
+    ${FACETS.map(f=>`<span>${esc(f.label)}</span><span class="seg">${WLABELS.map((l,i)=>`<button data-w="${f.id}|${i}" aria-pressed="${(weights[f.id]||0)===i}">${l}</button>`).join("")}</span>`).join("")}
+    </div><div class="presets">${Object.keys(PRESETS).map(k=>`<button class="btn" data-preset="${esc(k)}">${esc(k)}</button>`).join("")}</div></div>`;
+  const legend = legendBox([
+    ["Priority (0–100)","Σ(weight × facet score) ÷ Σ(weight × 9) × 100   — facets without a score are skipped and flagged ⚠"],
+    [OVERALL.axes[0]+" (0–3)", OVERALL.band.formula],
+    [OVERALL.axes[1]+" (0–3)", OVERALL.ease.formula, OVERALL.ease.needs],
+    ["Main driver","facet with the highest weight × score"]]);
+  const quad = a => hasXY(a.r) ? esc(OVERALL.quadrants[quadOf(a.r.x,a.r.y)]) : `<span class="muted">Not enough data</span>`;
+  return `<h2>Overall priority</h2><p class="q">${esc(OVERALL.q)}</p>
+  <div class="row">${controls}</div>
+  ${g.chips}<div class="facet-top">${g.matrix}${legend}</div>
+  <div class="wrap"><table>
+    <thead><tr><th>${esc(labelOf("system"))}</th><th>Quadrant</th><th style="min-width:150px">Priority</th><th>${esc(OVERALL.axes[1])}</th><th>Main driver</th>${FACETS.map(f=>`<th class="${weights[f.id]?"":"muted"}">${esc(f.label)}</th>`).join("")}<th>Owner</th></tr></thead>
+    <tbody>${rows.map(a=>`<tr><td><b>${esc(a.s.system)}</b></td><td style="white-space:nowrap">${quad(a)}</td><td>${bar(a.pr)}</td>
+      <td>${axisCell(a.r.y,a.r.yWhy,a.r.yMiss)}</td><td style="white-space:nowrap">${driver(a.s)}</td>
+      ${FACETS.map(f=>`<td class="${weights[f.id]?"":"muted"}">${scoreTxt(a.s.f[f.id])}</td>`).join("")}<td>${ownerCell(a.s)}</td></tr>`).join("")
+      || `<tr><td colspan="${6+FACETS.length}" class="muted">No matching systems</td></tr>`}</tbody>
+  </table></div>`;
+}
+
+/* ---------- Clicks ---------- */
+document.addEventListener("click", ev=>{
+  const t = ev.target;
+  const qd = t.closest("[data-quad]");
+  if(qd){ const q = qd.dataset.quad; quadFilter = quadFilter?.view===tab && quadFilter.q===q ? null : {view:tab,q}; render(); return; }
+  const inv = t.closest("[data-inv]");
+  if(inv){ invFilter = invFilter===inv.dataset.inv ? null : inv.dataset.inv; render(); return; }
+  if(t.closest("[data-add]")){ query=""; invFilter=null; DATA.push(makeRow({})); save(); render();
+    const last=[...document.querySelectorAll('[data-edit$="|system"]')].pop(); last?.focus(); last?.scrollIntoView({block:"center"}); return; }
+  const del = t.closest("[data-del]");
+  if(del){ const s=DATA.find(x=>x.id===+del.dataset.del); if(confirm(`Delete "${s.system||"this row"}"?`)){ DATA=DATA.filter(x=>x!==s); save(); render(); } return; }
+  if(t.closest("[data-reset]")){ if(confirm(`Discard edits made in this browser and reload this file's data${FILE_CSV?"":" (blank)"}?`)){ store.del(SAVE_KEY); DATA=fileRows().map(makeRow); notice=""; render(); } return; }
+  if(t.closest("[data-import]")){ dlg.querySelector("#importMsg").textContent=""; dlg.showModal(); return; }
+  if(t.closest("[data-sample]")){ loadCSV(SAMPLE_CSV, "sample data"); return; }
+  if(t.closest("[data-close]")){ dlg.close(); return; }
+  const w = t.closest("[data-w]");
+  if(w){ const [id,v]=w.dataset.w.split("|"); weights[id]=+v; store.set(WEIGHTS_KEY,weights); render(); return; }
+  const p = t.closest("[data-preset]");
+  if(p){ weights={...PRESETS[p.dataset.preset]}; store.set(WEIGHTS_KEY,weights); render(); }
+});
+
+/* ---------- CSV import ---------- */
+const dlg = document.getElementById("importDlg"), drop = document.getElementById("drop");
+function loadCSV(text, name){
+  const r = fromCSV(text), msg = dlg.querySelector("#importMsg");
+  if(!r.ok){ msg.textContent = `Couldn't find a "${labelOf("system")}" column in ${name}. Check the header row matches Export CSV.`; return; }
+  if(DATA.length && !confirm(`Replace the current ${DATA.length} systems with ${r.rows.length} from ${name}?`)) return;
+  DATA = r.rows.map(makeRow); save(); query=""; invFilter=null; tab="data";
+  notice = `Loaded ${r.rows.length} systems from ${name}.` + (r.ignored.length ? ` Ignored columns: ${r.ignored.join(", ")}.` : "");
+  dlg.close(); render();
+}
+const readFile = f => f && f.text().then(txt=>loadCSV(txt, f.name));
+document.getElementById("fileIn").onchange = ev => { readFile(ev.target.files[0]); ev.target.value=""; };
+drop.ondragover = ev => { ev.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = ev => { ev.preventDefault(); drop.classList.remove("over"); readFile(ev.dataTransfer.files[0]); };
+
+/* ---------- CSV export ---------- */
+document.getElementById("exportBtn").onclick = ()=>{
+  const q = v => /[",\n]/.test(v) ? `"${v.replace(/"/g,'""')}"` : v;
+  const val = (s,f) => f.type==="bool" ? (s[f.key]==null?"":s[f.key]?"Y":"N") : f.type==="list" ? s[f.key].join("; ") : String(s[f.key]??"");
+  const csv = [FIELDS.map(f=>q(f.label)), FIELDS.map(f=>q(fullDesc(f))), ...DATA.map(s=>FIELDS.map(f=>q(val(s,f))))].map(r=>r.join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  a.download = "portfolio.csv"; a.click();
+};
+
+document.getElementById("org").textContent = ORG.name;
+render();
+</script>
+</body>
+</html>

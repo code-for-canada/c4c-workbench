@@ -4,7 +4,7 @@ description: Understand and document how things work today — the end users, th
 ---
 
 # Prerequisites
-* It's easier to scope and sharpen our understanding of the current state if we have an idea of what success looks like or what outcome we want. Review `discovery-report.html` (or `headline.html`) or get an idea of this first.
+* It's easier to scope and sharpen our understanding of the current state if we have an idea of what success looks like or what outcome we want. Review `discovery-report.html` (or `headline.html`) or get an idea of this first or if thats missing make sure you grill the user about their desired project outcome first.
 * If there are existing research artifacts about the current state, the user may want to do research synthesis instead, to incorporate the new findings into the research findings. Guide them through how to do that like a senior researcher would.
 
 # Current state analysis

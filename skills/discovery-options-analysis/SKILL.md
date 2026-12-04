@@ -94,3 +94,6 @@ Review the references/lesson.md to understand common tradeoffs of different appr
 
 Given the build and buy analysis and the specific problem, what are the main tradeoffs that the user should consider, and what is your initial recommendation.
 
+## Wrapping up
+
+It's a good time to aggressively prune information that is no longer relevant, ensure the report builds a cohesive narrative and is as short as possible while still covering the information (leaving information to appendixes or other linked documentation).
