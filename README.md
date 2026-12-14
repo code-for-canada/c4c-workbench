@@ -75,7 +75,10 @@ Copilot installs plugins as `plugin@marketplace`, so add this repo as a marketpl
 |---|---|
 | **Copilot Cowork** | **Plugins → Add → Upload**, then upload `c4c-workbench-<version>.zip`. Cowork converts it automatically. Use **Share** to give it to colleagues. Needs a Microsoft 365 Copilot licence. |
 | **Copilot Chat** | Skills only, one at a time. Zip a single folder from [`skills/`](skills/), then go to **Agents → More agents → Add → Upload skill**. Needs Microsoft Copilot Premium. |
-| **Whole organization** | Admins go to the Microsoft 365 admin center → **Agents → Tools → Registry → Upload**, upload `c4c-workbench-m365-<version>.zip`, choose who gets it under **Scope users**, then **Install**. |
+| **Whole organization** | Admins go to the Microsoft 365 admin center → **Agents → Tools → Registry → Upload**, upload `c4c-workbench-m365-<version>.zip`, choose who gets it under **Scope users**, then **Install**. This installs the skills and the **C4C Workbench** agent, which users find under **All agents** in Copilot. To put it in everyone's **Agents** list, also pin it under **Manage pinned agents**. It can take up to 6 hours to appear. |
+| **Just you** (untested) | In Teams, go to **Apps → Manage your apps → Upload an app → Upload a custom app** and pick `c4c-workbench-m365-<version>.zip`. Only works if your organization allows custom app uploads. |
+
+Upload the zip as it is. Don't unzip it: Microsoft needs `manifest.json` at the top of the zip.
 
 ## Contributing
 
@@ -123,6 +126,8 @@ Add it to both files. `mcp.json` needs a `type` (`stdio`, `streamable-http` or `
 <summary><strong>Adding a subagent</strong></summary>
 
 Add `agents/<name>.md` for Claude and `com.github.copilot/agents/<name>.agent.md` for Copilot.
+
+The Microsoft 365 agent (C4C Workbench) has no file of its own: `scripts/package.mjs` builds its `declarativeAgent.json` from `workbench-guide/SKILL.md`. To change how it behaves, edit that skill. Microsoft allows one agent per package, at most 8 skills and 8,000 characters of instructions, and the build fails if the agent goes over.
 
 </details>
 

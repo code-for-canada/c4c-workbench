@@ -4,7 +4,8 @@
 //   Claude and ChatGPT accept. ChatGPT's admin upload still asks for
 //   .codex-plugin/plugin.json, so it is generated here from plugin.json.
 // - c4c-workbench-m365-<version>.zip: a Microsoft 365 app package (manifest.json,
-//   icons and skills/) for the Microsoft 365 admin center's plugin registry.
+//   declarativeAgent.json, icons and skills/) for the Microsoft 365 admin center's
+//   plugin registry.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname, basename, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -80,17 +81,47 @@ const m365 = {
   icons: { color: "color.png", outline: "outline.png" },
   accentColor: ui.brandColor ?? "#FFFFFF",
   agentSkills: skills.map((d) => ({ folder: `./skills/${d}` })),
+  copilotAgents: { declarativeAgents: [{ id: "c4cWorkbench", file: "declarativeAgent.json" }] },
 };
+
+// Declarative agent: shows up in Copilot's Agents list next to Researcher and Analyst.
+// Its instructions are the workbench-guide skill, so the two can't drift apart.
+// Limits from the v1.9 schema: instructions <= 8,000 chars, agent_skills <= 8.
+// learning-loop is a maintainer tool; the others stay out to fit the 8-skill limit.
+const AGENT_SKIP = new Set(["learning-loop", "alpha-prototyping", "technology-assessment"]);
+const agentSkills = skills.filter((d) => !AGENT_SKIP.has(d));
+const guide = readFileSync(join(root, "skills/workbench-guide/SKILL.md"), "utf8").replace(/^---\n[\s\S]*?\n---\n/, "");
+const instructions = `You are C4C Workbench, Code for Canada's guide for public servants running technology projects. Work like a seasoned product lead who has worked inside government: start from outcomes and the people the service is for, use plain language, take policy, procurement and privacy constraints seriously, and push back when the user jumps to a solution before the problem is clear. Use the workbench skills for each activity; file paths below are inside the workbench-guide skill.
+
+${guide.trim()}`;
+const agent = {
+  $schema: "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json",
+  version: "v1.9",
+  name: ui.displayName ?? name,
+  description: ui.shortDescription ?? manifest.description,
+  instructions,
+  conversation_starters: [
+    ...(ui.defaultPrompt ?? []).map((text) => ({ text })),
+    { text: "Help me take stock of our technology and where the risks are." },
+  ],
+  capabilities: [{ name: "WebSearch" }],
+  agent_skills: agentSkills.map((d) => ({ folder: `./skills/${d}` })),
+};
+if (instructions.length > 8000) throw new Error(`Agent instructions are ${instructions.length} chars; the limit is 8,000`);
+if (agent.agent_skills.length > 8) throw new Error(`Agent has ${agent.agent_skills.length} skills; the limit is 8`);
+if (agent.conversation_starters.length > 12) throw new Error("Agent has more than 12 conversation starters");
 rmSync(m365Stage, { recursive: true, force: true });
 rmSync(m365Zip, { force: true });
 mkdirSync(m365Stage, { recursive: true });
+// Skill test fixtures (eval/) stay out: M365 allows folders only 3 deep and 350 files across skills.
 cpSync(join(root, "skills"), join(m365Stage, "skills"), {
   recursive: true,
-  filter: (src) => !EXCLUDE.has(basename(src)),
+  filter: (src) => !EXCLUDE.has(basename(src)) && basename(src) !== "eval",
 });
 cpSync(join(root, "assets/color.png"), join(m365Stage, "color.png"));
 cpSync(join(root, "assets/outline.png"), join(m365Stage, "outline.png"));
 writeFileSync(join(m365Stage, "manifest.json"), JSON.stringify(m365, null, 2) + "\n");
+writeFileSync(join(m365Stage, "declarativeAgent.json"), JSON.stringify(agent, null, 2) + "\n");
 execFileSync("zip", ["-rqX", m365Zip, "."], { cwd: m365Stage, stdio: "inherit" });
 rmSync(m365Stage, { recursive: true, force: true });
 console.log(`✓ Built ${relative(root, m365Zip)}`);

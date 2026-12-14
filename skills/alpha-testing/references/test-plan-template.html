@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test plan</title>
+<!-- Template: replace the sample content (a rent-assistance service) with the project's own. Keep the sections; cut what you don't need. -->
+<style>
+:root{--bg:#fff;--fg:#1b1f24;--line:#e3e7ec;--accent:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--fg:#e6e9ed;--line:#2a2f36;--accent:#7aa7ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 24px 64px}
+h1{font-size:26px;line-height:1.2;margin:0 0 8px}
+h2{font-size:17px;margin:36px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:18px 0 4px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin:0 0 6px}
+a{color:var(--accent)}
+@media print{body{font-size:12px}main{padding:0;max-width:none}h2{break-after:avoid}li{break-inside:avoid}a{color:inherit}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Test plan: Check eligibility before applying</h1>
+<p><a href="prototype/">Prototype</a></p>
+
+<h2>What we're testing</h2>
+<ul>
+  <li>Tenants can tell whether they qualify from three plain-language questions. We'd know it's wrong if people who qualify screen themselves out, or can't answer without help.</li>
+  <li>Tenants have their lease and arrears notice on hand when they apply. We'd know it's wrong if most people stop to look for documents or say they'd need to ask their landlord.</li>
+  <li>Knowing the decision date reduces calls to the office. We'd know it's wrong if people still say they'd call to check, or miss the date on the confirmation page.</li>
+</ul>
+
+<h2>Suggested recruitment</h2>
+<ul>
+  <li>Tenants behind on rent</li>
+  <li>Screen reader users, since blind and low-vision tenants were missing from the research</li>
+  <li>People who use magnification or voice control</li>
+  <li>Newcomers who speak English as an additional language</li>
+</ul>
+
+<h2>Tasks</h2>
+<ul>
+  <li>Your landlord has said you're two months behind and you've heard the city can help. Find out whether you can get help.</li>
+  <li>You've decided to apply. Go as far as you can today.</li>
+  <li>You've sent your application. What happens next?</li>
+</ul>
+
+<h2>Moderator script</h2>
+<h3>Before we start · 5 min</h3>
+<p>Thanks for helping. We're testing an early idea, not you. There are no wrong answers, and nothing you say will affect any application you make. Please think out loud as you go. If I don't answer a question, it's because I want to see what you'd do on your own. Is it OK to record? You can stop at any time.</p>
+<h3>Warm-up · 5 min</h3>
+<p>Tell me about the last time you needed help with a bill. What did you do?</p>
+<h3>Tasks · 30 min</h3>
+<ul>
+  <li>What are you looking for?</li>
+  <li>What did you expect to happen?</li>
+  <li>What would you do now, if I weren't here?</li>
+</ul>
+<p>If they're stuck, wait. Then ask what they'd do next. Don't explain the design or point to the answer.</p>
+<h3>Wrap-up · 5 min</h3>
+<p>Walk me through what you'd do after this. Is there anything we didn't ask that we should have?</p>
+
+<h2>Logistics</h2>
+<ul>
+  <li>45-minute remote sessions</li>
+  <li>One moderator and one note-taker; partner staff observe with cameras off</li>
+</ul>
+
+<h2>Accessibility considerations</h2>
+<p>Participants use their own device and assistive technology. Ask each person beforehand what they use and what would make the session work for them, send the consent form and tasks in an accessible format, and allow extra time. Finish the accessibility pass on the prototype before the first session so no one is blocked by a broken prototype.</p>
+
+</main>
+</body>
+</html>

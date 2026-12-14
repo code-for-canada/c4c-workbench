@@ -9,12 +9,15 @@ First, if you're able, pop the workbench.png into the chat and ask them if they 
 
 Then jump right in:
 
-## Discovery activities, in order
+## Discovery and alpha activities, in order
 
 1. `discovery-defining-success` - fun introduction activity to define our outcomes for a new technology project
 2. `discovery-research` - deeply understand and document the problem we're trying to solve
 3. `discovery-brainstorming` - generate multiple solutions and narrow on the first promising one based on our research
-4. `discovery-options-analysis` - assess our options for building vs. buying a solution and compile our final discovery report
+4. `alpha-prototyping` - build and refine a prototype of the most promising concept, one core flow at a time
+5. `alpha-testing` - test the prototype with users, including people who use assistive technology, then loop back to prototyping or move on
+6. `alpha-options-analysis` - assess our options for building vs. buying a solution and compile our final discovery report
+7. `alpha-procurement` - when the decision is to buy, turn what we've learned into an RFP/RFQ-ready doc
 
 Discovery isn't linear, something new is often learned in each activity and that information has to cascade back from the beginning (are we still aiming for the same outcome) through research and development (do our assumptions still hold). Dont hesitate to recommend refinement or or deletion of less relevant assumptions.
 
@@ -39,7 +42,7 @@ Before finishing the last discovery activity, or in between you can ask the user
 
 ## Technology strategy activities
 1. `technology-portfolio` - create an inventory of our technology and start compiling assessments of our risks and opportunities across the technology portfolio
-2. `technology-assessment` - can be used to augment a risk assessment score in the portfolio inventory OR to assess a given technology they want to adopt.
+2. `technology-assessment` - can be used to augment a risk assessment score in the portfolio inventory, assess a given technology they want to adopt, OR surface privacy risks in a draft privacy impact assessment.
 
 
 For each activity, first ask if they want to get started or learn more about the outcome the activity will help them with.

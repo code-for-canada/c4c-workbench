@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test report</title>
+<!-- Template: replace the sample content (a rent-assistance service) with the project's own. Keep the sections; cut what you don't need. -->
+<style>
+:root{--bg:#fff;--fg:#1b1f24;--line:#e3e7ec;--accent:#1f5fbf}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--fg:#e6e9ed;--line:#2a2f36;--accent:#7aa7ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 24px 64px}
+h1{font-size:26px;line-height:1.2;margin:0 0 8px}
+h2{font-size:17px;margin:36px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin:0 0 8px}
+a{color:var(--accent)}
+@media print{body{font-size:12px}main{padding:0;max-width:none}h2{break-after:avoid}li{break-inside:avoid}a{color:inherit}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Test report: Check eligibility before applying</h1>
+<p><a href="prototype/">Prototype</a> · <a href="test-plan.html">Test plan</a></p>
+
+<p>Most people could tell whether they qualified, but the document step stopped 5 of 8, including both people using assistive technology. Showing the decision date did not stop people saying they would call.</p>
+
+<h2>Assumptions</h2>
+<ul>
+  <li><strong>Supported:</strong> tenants can tell whether they qualify from three plain-language questions. 7 of 8 reached the right result unaided.</li>
+  <li><strong>Contradicted:</strong> tenants have their lease and arrears notice on hand. 5 of 8 didn't have one or both.</li>
+  <li><strong>Still open:</strong> knowing the decision date reduces calls. People said they'd still call, but what people say they'll do isn't evidence. Call volumes in a pilot would tell us.</li>
+</ul>
+
+<h2>Findings</h2>
+<ul>
+  <li><strong>Critical:</strong> people can't continue without documents they don't have (5 of 8). "I'd have to ask my landlord for that. He's the one I owe."</li>
+  <li><strong>Critical:</strong> the upload button can't be reached by screen reader or voice control (2 of 2 assistive-technology users). "It says 'button, button'. I don't know which one."</li>
+  <li><strong>Serious:</strong> "household income" was read as the participant's own income (3 of 8). "Just mine, right? My brother pays his own share."</li>
+</ul>
+
+<h2>What we didn't learn</h2>
+<ul>
+  <li>Whether staff can process applications that arrive without documents.</li>
+  <li>The experience on paper or by phone, since everyone used a device.</li>
+</ul>
+
+<h2>Participants</h2>
+<p>8 people in remote sessions: 4 tenants behind on rent, 2 newcomers, 1 screen reader user and 1 voice control user.</p>
+
+</main>
+</body>
+</html>
