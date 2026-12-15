@@ -1,8 +1,10 @@
 # Discovery rubric
 
-If you can, run the assessment in a separate agent that sees only the files, not the conversation. Read the discovery report and what it links to, then score each criterion: the lowest level the evidence supports, 1 if there's none, with a one-line note on the evidence. Write `discovery-assessment.html` with the scores and the single most useful next step, and link it from the report.
+If you can, run the assessment in a separate agent that sees only the files, not the conversation. Read the discovery report and what it links to.
 
-Discovery is ready for Alpha when every criterion is 3 or better, or the partner accepts a gap and it's recorded as a risk.
+The rubric helps you see where the work stands and shows the user where to improve. It isn't an exact science.
+
+Write `discovery-assessment.html` with a level for each criterion and the most useful next step, and link it from the report.
 
 ## Problem and outcome
 - 1: The problem or intended outcome is unclear or framed as a predetermined solution.

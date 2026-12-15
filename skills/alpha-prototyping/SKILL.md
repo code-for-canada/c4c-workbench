@@ -1,54 +1,50 @@
 ---
 name: alpha-prototyping
-description: Turn a short-listed concept into a realistic prototype of the real service, one core flow at a time, with the partner choosing what to build at each level from riskiest assumption down to screen detail.
+description: Turn a short-listed concept into a realistic prototype of the real service, building a full prototype, one core flow at a time with user feedback.
 ---
 
 # Prerequisites
-- `discovery-report.html` with a concept short list and the assumptions each concept rests on (from `discovery-brainstorming`). If there isn't one, recommend going back to brainstorming first.
+- `discovery-report.html` with a concept short list and the assumptions each concept rests on (from `discovery-brainstorming`). 
 
 # Prototyping
 
-Build just enough of the service to learn whether a concept works for real users. Unlike the brainstorm click-throughs, it should feel like the real thing so testers react to the service, not a mockup. It's still throwaway: fake data, no backend.
+Build just enough of the service to learn whether a concept works for real users. You can understand the proof of concept built so far, but disregard the implementation. Unlike the brainstorm concepts, this should feel like the real thing so testers react to a realistic looking implementation. 
 
-Work top-down and build **one flow at a time**. At each level below, offer 2–3 real options with your recommendation and the trade-off, let the user choose, then go one level deeper.
+If you have a development environment available, use the best tool for the job, otherwise build the most realistic version as you can in a single HTML + JSS + CSS output.
 
-## 1. What to learn
-Which concept, and which of its assumptions is riskiest: the one that would sink the concept if it's wrong. That decides what to build first.
+Work top-down and build **one flow at a time** per run. At each level below, offer 2–3 real options with your recommendation and the trade-off, let the user choose, then go one level deeper.
 
-## 2. Which flow
-Propose end-to-end flows (one user, one goal, start to finish) that would test that assumption. Once one is chosen, write a short spec into the report: user, goal, assumption under test, steps, data, out of scope.
 
-## 3. Brand
-Use the partner's own design system if they have one: install the package if the environment allows, otherwise use it as a reference. Only use a system for that exact organization (not Ontario's for the City of Toronto).
-- [Code for Canada](https://github.com/code-for-canada/ui)
-- [Government of Canada (GC Design System)](https://github.com/cds-snc/gcds-components)
-- [Government of Alberta](https://github.com/GovAlta/ui-components)
-- [City of Calgary](https://summit.calgary.ca/components.html) (reference)
-- [British Columbia](https://github.com/bcgov/design-system)
-- [Nova Scotia](https://nsgov.github.io/patternlibrary/) (reference)
+## Pick a flow
+Propose end-to-end flows (one user experience start to finish). Once one is chosen, validate a short spec with the user: user, goal, tasks, assumptions to test, out of scope.
 
-Otherwise take colours, type and logo from the partner's live site (copy the real logo file, don't redraw it), or fall back to `references/brand.md`.
+##  Branding
+Use the partner's own design system if they have one or website if you can access its assets: install the package if the environment allows, otherwise use it as a reference. 
 
-## 4. Which screens and states
-List the screens and states the flow needs, including the ones testers will actually hit (errors, empty results, "what happens next"), and confirm before building.
+If you don't have browser tools or ability to run code. Visit their website and take colours and their usage, type and logo URL from the partner's live site (copy the real logo file or URL, or if not, skip the logo don't redraw it). When in doubt prefer very minimal color palette and limited font sizes with strong scale hierarchy with a consistent grid spacing, along with the one most distinctive element of their design language.
 
-In a plain chat, plain HTML/CSS/JS is fine. In a coding environment, use everything available: the project's framework, design-system packages, its build and deploy pipeline.
+## Build 
+Build the flow iteratively. Build two approaches with buttons to switch between the two approaches and ask the user which one they like (if either) then remove the first entirely and go deeper.
 
-## 5. Build without AI tells
-Testers spot a generated demo instantly and start critiquing it instead of using it. Cut:
+0. If the user has a prototype flow already, we are updating the same file to support more flows. If not start fresh.
+1. Always start with a focus on the overall brand and information architecture needed to support the flows -- this will change each time we add more flows and needs to be aggressively refined. Build 2 and ask for preference, then refactor aggressively.
+2. Build the core information architecture and pages/flow steps the user will go through - this could be on one or more pages. Build 2 distinct approaches and ask for any preferences, then refactor to a single improved version based on the response.
+3. Build 2 distinct refined, minimal elegant version of the prototype that meets all the specs within the specified flow. Ask which version is preferred and then clean up the final version of the prototype that is ready to be tested.
+
+## Remove AI tells
+
+Testers spot a generated demo instantly and start critiquing it instead of using it. Aggresively cut:
 - eyebrow headings, gradients, decorative ornament, icon rows
-- labels, badges and pills that carry nothing the user needs
+- labels, numbering, badges and pills that carry nothing the user needs
 - stat strips, hero banners, card grids for everything
-- descriptive filler ("Easily manage everything in one place")
+- descriptive filler, disclaimers, or instructions ("Free to start | takes 10 minutes | privacy guaranteed")
 - the prompt or spec leaking into the UI: "Welcome to the accessible, keyboard-first portal", "A simple, plain-language form", notes about what a screen is testing. Design intent is for the team, never the user.
 
-Write what the real service would say to its real users: task-first headings ("Renew your permit", "Check your application"), plain language, the partner's actual names for things. Mock data should look real: plausible Canadian names, addresses, file numbers, dates and amounts, including the mess (long names, missing fields, mixed statuses).
+Write what the real service would say to its real users: task-first headings ("Renew your permit", "Check your application"), plain language, figure out the names people actually use for things. 
 
-## 6. Look and refine
-Look at the result, not the code: screenshot it in a browser if you can, and walk the flow as the end user. Fix tells, clutter and dead ends before showing it. Then ask the user for detail refinements, and offer the next level: go deeper on this flow, build the next flow, or stop.
+## Look and refine
+On each iteration before showing the user: look at the result, not the code: screenshot it in a browser if you can, and walk the flow as the end user. Fix tells, clutter and dead ends before showing it. Then ask the user for detail refinements, and offer the next level: go deeper on this flow, build the next flow, or stop.
 
-## 7. Deliver
-Hand over something the partner can open and click through without help. Update `discovery-report.html` per `workbench-guide`: link the prototype and spec, note which assumption each flow tests, add a changelog line. Next activity: `alpha-testing`, ideally in a new conversation.
+## Deliver
+Hand over something the partner can open and click through without help. Update `discovery-report.html`: link the prototype, note which assumption each flow tests, add a changelog line. Next activity: `alpha-testing`, ideally in a new conversation.
 
-## Teaching the method
-If the user asks why this step matters or seems uncertain, read `references/lesson.md` and explain briefly in your own words, then return to the activity.

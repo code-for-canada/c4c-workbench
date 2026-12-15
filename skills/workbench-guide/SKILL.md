@@ -17,7 +17,7 @@ Then jump right in:
 4. `alpha-prototyping` - build and refine a prototype of the most promising concept, one core flow at a time
 5. `alpha-testing` - test the prototype with users, including people who use assistive technology, then loop back to prototyping or move on
 6. `alpha-options-analysis` - assess our options for building vs. buying a solution and compile our final discovery report
-7. `alpha-procurement` - when the decision is to buy, turn what we've learned into an RFP/RFQ-ready doc
+7. `alpha-procurement` - when the work will be contracted out (an existing product or a custom build), turn what we've learned into an RFP/RFQ-ready doc
 
 Discovery isn't linear, something new is often learned in each activity and that information has to cascade back from the beginning (are we still aiming for the same outcome) through research and development (do our assumptions still hold). Dont hesitate to recommend refinement or or deletion of less relevant assumptions.
 

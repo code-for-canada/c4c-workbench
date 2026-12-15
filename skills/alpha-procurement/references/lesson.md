@@ -1,16 +1,20 @@
 # Buying technology well
 
-Many technology projects fail before any work starts, in how they're bought. Detailed requirements written up front can take so long that they're out of date before vendors bid, and a single large contract leaves the organization dependent on one vendor it can't easily replace. Jennifer Pahlka's *Recoding America* traces many government failures back to this.
+## Start with user needs
+A vendor can deliver every feature we ask for and still leave users struggling to complete a task. If our contract only specifies certain features, we may then still have to pay extra to fix the problem.
 
-**Buy outcomes, not specifications.** Describe the problem, the users and what success looks like, and let vendors propose how. 18F recommends a statement of objectives over a statement of work. The federal government's challenge-based procurement does the same: industry responds to a challenge, not a long specification.
+That’s why we instead recommend describing what the users of our technology actually need to accomplish, and how we’ll judge whether the service works for them. Vendors can then propose different ways to meet those needs (within our accessibility, privacy and security requirements).
 
-**Keep contracts small and short.** Smaller contracts spread risk, make it easy to replace a vendor who isn't working out, and let small and Canadian firms compete. Amanda Clarke and Sean Boots propose capping federal IT contracts at about $2M and 3 years. BC's Digital Marketplace shows it works: Code With Us pays for small, fixed-price pieces of work, and Sprint With Us hires agile teams for larger ones.
+For a custom build, we want to know how the team solves problems. We ask the people who would build our service to show us past work and explain what they changed in response to user feedback. This is the only real evidence that they have delivered software that actually works for people.
 
-**Judge vendors by what they can show.** Written proposals reward good writers. Ask for demos against your own scenarios, code or work samples, and interviews with the people who will actually do the work, and publish how you'll evaluate before you start.
+## Demos over memos
 
-**Stay in control.** Someone on your side owns the product and makes the decisions. Your data, the work you pay for and the knowledge to run it stay with you, so each contract leaves you more independent. Vendors should be interchangeable, not the owners of your service.
+When buying technology it's also easy to get tricked by sales tactics. Vendors tend to showcase their products’ strengths in idealized settings. We want to see how well each product meets our specific needs in practice and under our constraints. So we ask every vendor to demonstrate the actual tasks, explain which ones would require extra work and what that work would cost.
 
-**Know your actual rules.** Procurement rules are often more flexible than people assume, and every organization's are different: your own policy, trade agreement thresholds and the supplier lists you can already use decide which routes are open. Size the purchase to the smallest step that teaches you the most.
+## Prefer modular contracts that are easy to leave
+Funding development in stages gives us a chance to test the software with users before committing to more work. We can then decide which problems to fix first and whether the planned features are still worth building.
+
+Changing vendors is harder if the original team is the only one that knows how to run the service. That’s why we ask for documentation and training from the start. We also need the right to use and modify the custom code and a way to export our data.
 
 ## Further reading
 
@@ -24,7 +28,7 @@ Many technology projects fail before any work starts, in how they're bought. Det
 - [**The missing middle in software procurement**](https://sboots.ca/2021/11/20/the-missing-middle-in-software-procurement/) - Sean Boots on mid-sized purchases that fall between a credit card and a full competition.
 - [**Agile procurement**](https://www.canada.ca/en/public-services-procurement/services/acquisitions/better-buying/simplifying-procurement-process/agile.html) - The federal government's challenge-based, collaborative, phased approach.
 - [**BC Digital Marketplace**](https://marketplace.digital.gov.bc.ca/) - Code With Us and Sprint With Us opportunities for small, open, agile contracts.
-- [**Solicitation options for digital procurements**](https://www2.gov.bc.ca/gov/content/bc-procurement-resources/buy-for-government/how-to-buy/solicitation-and-contract-options/solicitation-options-for-digital-procurements) - BC's guide to the buying routes for digital goods and services.
+- [**Solicitation options for digital procurements**](https://www2.gov.bc.ca/gov/content/bc-procurement-resources/buy-for-government/how-to-buy/solicitation-and-contract-options/solicitation-options-for-digital-procurements) - BC's guide to the ways of buying digital goods and services.
 - [**Digital Outcomes and Specialists buyers' guide**](https://www.gov.uk/guidance/digital-outcomes-and-specialists-buyers-guide) - GOV.UK on writing requirements, shortlisting, and assessing suppliers with case studies, presentations and scenarios.
 - [**The Technology Code of Practice**](https://www.gov.uk/guidance/the-technology-code-of-practice) - GOV.UK's criteria for buying technology, including open standards, security, privacy and purchasing strategy.
 - [**Spotting concrete boats**](https://www.niskanencenter.org/spotting-concrete-boats-how-to-halt-bad-contracts-before-they-start/) - Warning signs of a bad contract before it starts.

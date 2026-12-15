@@ -5,7 +5,7 @@ description: Complete the overall assessment of the best options for a project, 
 
 # Pre-requisites
 - Discovery report with supporting evidence of user needs, org. constraints, scan of potential buy options.
-- Ideally the user has a prototype (`alpha-prototyping`) and test findings (`alpha-testing`). If not, recommend those first; if they have them, check whether any refinements are still outstanding.
+- Ideally the user has a prototype (`alpha-prototyping`) and test findings (`alpha-testing`). 
 
 ## Requirements
 Create a requirements.html given all the knowlege that we have.
@@ -92,7 +92,7 @@ Before adding a final recommendation, ask them relevant questions: not to get th
 
 Review the references/lesson.md to understand common tradeoffs of different approaches.
 
-Given the build and buy analysis and the specific problem, what are the main tradeoffs that the user should consider, and what is your initial recommendation. If the recommendation is to buy, suggest `alpha-procurement` as the next step.
+Given the build and buy analysis and the specific problem, what are the main tradeoffs that the user should consider, and what is your initial recommendation. If either path will be contracted out (buying a product, or hiring a vendor to build), suggest `alpha-procurement` as the next step.
 
 ## Wrapping up
 

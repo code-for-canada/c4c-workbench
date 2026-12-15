@@ -64,9 +64,9 @@ It's common (and good) for the strongest concepts to combine elements of several
 
 Synthesize the reactions into **2–3 genuinely different concepts** worth putting in front of real users, and name the partner's current favourite. 
 
-Create a section in `brainstorm.html` that shows each short-listed distinct concept as a 3–5 screen click-through of the end user's key interactions. Add floating "Concept A", "Concept B", etc. buttons at the bottom to switch between them.
+Create a section in `brainstorm.html` that shows each short-listed distinct concept as a 2–4 screen click-through of the end user's key interactions. Add floating "Concept A", "Concept B", etc. buttons at the bottom to switch between them.
 
-Keep it deliberately rough and simple so people react to the idea, not the polish:
+Keep it deliberately rough and simple demo of the solution so people react to the idea, not the polish:
 - Minimal color or grey, plain text, no branding, no logos.
 - Show only what's needed to make the concept understandable. Fake any data or functionality with plain JavaScript.
 - Make each concept clearly different from the others; if two look alike, merge them or sharpen the difference. They are not different aspects of the same concept, they are different concepts.

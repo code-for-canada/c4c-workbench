@@ -1,14 +1,12 @@
-# Prototyping in alpha
+# How much of a prototype is enough?
 
-Discovery told us what problem to solve and gave us a few concepts. Alpha is where we find out which of them actually work, cheaply, before anyone commits to building or buying.
+A sketch can help us explain how a service might work. With a clickable prototype, people can try to complete a task on their own. We can see where they get stuck while the design is still easy to change.
 
-**Why prototype.** A prototype is a question you can put in front of people. Watching someone try to renew a permit on a realistic screen tells you far more than asking whether they'd like an online renewal. It's also the fastest way to surface what a policy, legal or IT reviewer will object to.
+Often, we only need to build the screens for one task. We start with a task that’s essential to the service but that we’re unsure people can complete on their own. If they need help, we can rethink the design before building the rest of the service.
 
-**Why realistic.** Rough sketches were right for brainstorming, when we wanted reactions to ideas. In alpha we want people to behave as they would with the real service, so it has to look and read like it: real wording, real-looking data, the partner's own brand.
+The words on those screens matter. A confusing question can lead someone to give the wrong answer. A clear error message can help them correct a mistake. That’s why we test the wording people would see in the service.
 
-**Why one flow at a time.** Each flow tests a specific assumption. Building the riskiest one first means that if it fails, little is wasted.
-
-**It's throwaway.** The point is learning, not code. Expect to change or discard most of it after testing.
+With sample data, we can show realistic results without connecting the prototype to a live system. We can test the design before we invest in the software needed to run the service.
 
 ## Further reading
 

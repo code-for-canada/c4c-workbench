@@ -1,11 +1,12 @@
-# Testing what we think we know
+# What can we learn from usability testing?
 
-A prototype is a question in a form people can react to. We aren't asking whether they like it. We're asking whether the assumptions behind the concept hold up when real people try to get something done.
+Usability testing helps us understand where people get stuck when they use a service. We give participants a task and watch how they try to complete it without guidance. Even 4-6 tests can give significant insight into the severity of problems with our approach or common confusions that we can clear up.
 
-- **Watch what people do.** People are generous about designs and poor at predicting what they'll do later. When someone gets stuck, that tells you more than whatever they say they'd do.
-- **Small rounds, often.** Five or so people per user group surface most of the big problems. Fix them and test again, rather than running one big study.
-- **Test with the people most likely to be excluded.** Include disabled people and assistive-technology users from the first round. Automated checkers catch only a fraction of barriers, and a barrier that stops one person completely matters more than a mild annoyance for many.
-- **Separate evidence from assumption.** Every finding should say how many people hit it and what we actually saw. Anything we didn't test is still a guess.
+Being an impartial test moderator is important because if we tell someone which button to look for, we can’t tell whether they would have found it on their own. When someone takes an unexpected step, asking what they thought would happen can help us understand why.
+
+We include people with disabilities from the first round of testing. People who use assistive technology can show us how they navigate the service and where the design gets in their way.
+
+Testing with a few people early and often gives us chances to make changes  while it is still inexpensive to fix or change direction entirely. 
 
 ## Further reading
 
