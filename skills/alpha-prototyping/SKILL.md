@@ -3,6 +3,8 @@ name: alpha-prototyping
 description: Turn a short-listed concept into a realistic prototype of the real service, building a full prototype, one core flow at a time with user feedback.
 ---
 
+Start by showing the user `references/lesson.html`, as described in `workbench-guide`.
+
 # Prerequisites
 - `discovery-report.html` with a concept short list and the assumptions each concept rests on (from `discovery-brainstorming`). 
 

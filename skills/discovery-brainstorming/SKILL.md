@@ -3,6 +3,8 @@ name: discovery-brainstorming
 description: Diverge on genuinely different ways the service could work, get the partner's reactions, then narrow to a short list of concepts worth testing — capturing the assumptions each one rests on.
 ---
 
+Start by showing the user `references/lesson.html`, as described in `workbench-guide`.
+
 # Prerequisites
 A good exploratory design must be based on a clear problem definition/challenge statement, an understanding of users (goals, feelings, etc.), how things work right now, and organizational constraints.
 * Review `discovery-report.html` and the research it links to (such as `environmental-scan.html`), or request current state research from the user.
@@ -78,4 +80,4 @@ For each concept, list what would have to be true (WWHTBT) for it to work.
 Before finalizing, update the discovery report with a summary of the concepts explored and assumptions to test with a link to the brainstorm + concepts. (If the core outcome or HMW has drifted, now is a good time to validate and update it.)
 
 ## Teaching the method
-If the user asks why this step matters, how it works, or seems uncertain, read `references/lesson.md` and explain it briefly in your own words, then return to the activity.
+If the user asks why this step matters, how it works, or seems uncertain, read `references/lesson.html` and explain it briefly in your own words, then return to the activity.

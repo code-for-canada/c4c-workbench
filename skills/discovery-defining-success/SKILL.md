@@ -3,6 +3,8 @@ name: discovery-defining-success
 description: Interview a user to elicit what a project's core vision of success looks like by defining a clear outcome you'd read in a future newspaper headline.
 ---
 
+Start by showing the user `references/lesson.html`, as described in `workbench-guide`.
+
 Surface the user's underlying motivation and their vision for what success looks like.
 
 ## What to ask
@@ -21,4 +23,4 @@ When you have a draft, write a simple but creative front-page newspaper-style `h
 When you're done, update `discovery-report.html` as described in the `workbench-guide` skill.
 
 ## Teaching the method
-If the user asks why this step matters, how it works, or says they're new to it, read `references/lesson.md` and explain it briefly in your own words, then return to the interview.
+If the user asks why this step matters, how it works, or says they're new to it, read `references/lesson.html` and explain it briefly in your own words, then return to the interview.

@@ -3,6 +3,8 @@ name: discovery-research
 description: Understand and document how things work today — the end users, the other interest holders, and the current technology — so that we sharpen what we know about the problem area, what we should focus on first, and what we still need to learn.
 ---
 
+Start by showing the user `references/lesson.html`, as described in `workbench-guide`.
+
 # Prerequisites
 * It's easier to scope and sharpen our understanding of the current state if we have an idea of what success looks like or what outcome we want. Review `discovery-report.html` (or `headline.html`) or get an idea of this first or if thats missing make sure you grill the user about their desired project outcome first.
 * If there are existing research artifacts about the current state, the user may want to do research synthesis instead, to incorporate the new findings into the research findings. Guide them through how to do that like a senior researcher would.
@@ -92,4 +94,4 @@ When you're done, update `discovery-report.html` as described in the `workbench-
 The partner reviews and validates these artifacts in the real world and comes back — this activity is re-enterable: synthesize what they heard into the artifacts, and raise it if there are other later activities that should be revisited based on the findings.
 
 ## Teaching the method
-If the user asks why this step matters, how it works, or says they're new to it, read `references/lesson.md` and explain it briefly in your own words, then return to the interview.
+If the user asks why this step matters, how it works, or says they're new to it, read `references/lesson.html` and explain it briefly in your own words, then return to the interview.

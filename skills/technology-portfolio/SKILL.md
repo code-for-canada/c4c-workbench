@@ -3,6 +3,8 @@ name: technology-portfolio
 description: Build an inventory of the technology an organization uses today and the services it supports and compile risk assessments to inform strategic priorities.
 ---
 
+Start by showing the user `references/lesson.html`, as described in `workbench-guide`.
+
 First we need to get a comprehensive list of the technology that the organization runs on within a defined scope, prioritizing the systems that underpin its most critical services. 
 
 1. Ask what the organization is, and what is in scope (whole org, certain teams, departments, etc). Attaching an org chart can be helpful for complex scoping. 

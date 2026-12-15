@@ -3,6 +3,8 @@ name: alpha-testing
 description: Plan and synthesize usability and accessibility testing of an alpha prototype with real users, including disabled and excluded users, to find out which of our assumptions hold.
 ---
 
+Start by showing the user `references/lesson.html`, as described in `workbench-guide`.
+
 # Prerequisites
 * A technology concept and `discovery-report.html` with any research assumptions and concept short list. If either is missing, recommend that activity first.
 * If the partner has already run sessions, skip to Synthesize.
@@ -33,4 +35,4 @@ The partner brings notes, recordings or transcripts. Create `test-report.html` f
 Update `discovery-report.html` as described in `workbench-guide`. Revise or drop concepts on the short list, and add a changelog line. The next activity is usually another round of `alpha-prototyping` or `alpha-options-analysis`.
 
 ## Teaching the method
-If the user asks why this step matters, how it works, or seems uncertain, read `references/lesson.md` and explain it briefly in your own words, then return to the activity.
+If the user asks why this step matters, how it works, or seems uncertain, read `references/lesson.html` and explain it briefly in your own words, then return to the activity.

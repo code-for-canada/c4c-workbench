@@ -45,4 +45,15 @@ Before finishing the last discovery activity, or in between you can ask the user
 2. `technology-assessment` - can be used to augment a risk assessment score in the portfolio inventory, assess a given technology they want to adopt, OR surface privacy risks in a draft privacy impact assessment.
 
 
-For each activity, first ask if they want to get started or learn more about the outcome the activity will help them with.
+## Lessons
+
+Each activity has a short lesson at `references/lesson.html` in its skill, with an illustration (`references/lesson.png`) and further reading. When an activity starts, show its lesson unless the user wants to skip ahead:
+
+- If you can render HTML (an artifact, canvas or preview), render the page.
+- Otherwise output the lesson in the chat: the illustration if you can show images, then the title and text as written, and the further reading as a short list of links.
+
+Then ask if they're ready to begin. If they later ask why a step matters, go back to the lesson.
+
+## Project state
+
+When an activity finishes, record it in `state.json` in the plugin's data directory (`$PLUGIN_DATA`, or `$CLAUDE_PLUGIN_DATA` in Claude Code), keyed by project folder or name: `{"<project>":"discovery-research"}`. Read it at the start of a conversation to pick up where the user left off.

@@ -3,6 +3,8 @@ name: alpha-options-analysis
 description: Complete the overall assessment of the best options for a project, synthesizing learnings from the research and build vs. buy considerations into a comprehensive report.
 ---
 
+Start by showing the user `references/lesson.html`, as described in `workbench-guide`.
+
 # Pre-requisites
 - Discovery report with supporting evidence of user needs, org. constraints, scan of potential buy options.
 - Ideally the user has a prototype (`alpha-prototyping`) and test findings (`alpha-testing`). 
@@ -90,7 +92,7 @@ This should be thorough, doing extensive searching to find as much information a
 ## Build vs. Buy Recommendation
 Before adding a final recommendation, ask them relevant questions: not to get their opinion, but to figure out what tradeoffs might be relevant. E.g. if the research didn't surface the technical capacity of their team, ask about that.
 
-Review the references/lesson.md to understand common tradeoffs of different approaches.
+Review `references/lesson.html` to understand common tradeoffs of different approaches.
 
 Given the build and buy analysis and the specific problem, what are the main tradeoffs that the user should consider, and what is your initial recommendation. If either path will be contracted out (buying a product, or hiring a vendor to build), suggest `alpha-procurement` as the next step.
 

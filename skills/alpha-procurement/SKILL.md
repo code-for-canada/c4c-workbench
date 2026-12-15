@@ -3,7 +3,7 @@ name: alpha-procurement
 description: If the user wants to contract work out, either to buy an existing product or a custom build, this skill helsp write a procurement doc (an RFP, RFQ or similar)  that avoids common pitfalls.
 ---
 
-First ask if they want to get started or learn more. If they want to learn more, use `references/lesson.md`.
+Start by showing the user `references/lesson.html`, as described in `workbench-guide`.
 
 ## Gather context first
 

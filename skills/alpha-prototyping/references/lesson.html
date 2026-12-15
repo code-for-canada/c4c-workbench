@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building a Throwaway</title>
+<style>
+:root{--bg:#fdfcfa;--fg:#1d1b22;--muted:#6b6874;--line:#e7e4ec;--accent:#4b2683;--serif:"Iowan Old Style","Charter","Source Serif 4","Source Serif Pro",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141218;--fg:#ebe8f0;--muted:#a19cab;--line:#2c2934;--accent:#d1b2ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.7 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+main{max-width:660px;margin:0 auto;padding:72px 28px 96px}
+header{margin:0 0 40px}
+.hero{display:block;width:100%;max-width:220px;height:auto;margin:0 0 40px}
+@media (min-width:1080px){main{max-width:1000px;position:relative}main>*:not(.hero){max-width:604px}.hero{position:absolute;top:72px;right:28px;width:240px;max-width:none;margin:0}}
+.eyebrow{margin:0 0 14px;font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0;font-size:42px;line-height:1.12;font-weight:600;letter-spacing:-.012em;text-wrap:balance}
+h2{margin:56px 0 14px;font:600 26px/1.25 var(--serif);letter-spacing:-.005em;text-wrap:balance}
+header+h2{margin-top:0}
+p{margin:0 0 1.15em;text-wrap:pretty}
+header+p{font-size:22px;line-height:1.55}
+main>ul{margin:0 0 1.15em;padding-left:1.2em}
+main>ul li{margin:0 0 .35em}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--accent);text-decoration-color:currentColor}
+.reading{margin-top:72px;padding-top:28px;border-top:1px solid var(--line)}
+.reading h2{margin:0 0 24px;font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.reading h3{margin:40px 0 14px;font:600 20px/1.3 var(--serif)}
+.reading h2+h3{margin-top:0}
+.reading ul{margin:0;padding:0;list-style:none;font:15px/1.5 var(--sans)}
+.reading li{margin:0 0 18px}
+.reading li a{display:block;font-weight:600;color:var(--accent);text-decoration:none}
+.reading li a:hover{text-decoration:underline}
+.reading li span{display:block;color:var(--muted)}
+@media (max-width:600px){body{font-size:17px}main{padding:48px 22px 72px}h1{font-size:32px}h2{font-size:23px}header+p{font-size:19px}header{margin-bottom:32px}.hero{max-width:180px;margin-bottom:32px}}
+@media print{body{font-size:12pt;background:none}main{padding:0;max-width:none}main>*:not(.hero){max-width:none}.hero{position:static;max-width:160px}}
+</style>
+</head>
+<body>
+<main>
+
+<img class="hero" src="lesson.png" alt="">
+<header>
+<p class="eyebrow">Lesson</p>
+<h1>Building a Throwaway</h1>
+</header>
+
+<p>With a clickable prototype, we can test our application before spending time and money on it to catch the risks in our approach while it's still easy to change. It takes very little time with AI to build something, and in this exercise we build multiple variations and improve it in rounds, according to our preferences before committing to a specific direction.</p>
+
+<p>We start with the core tasks and workflows essential to the service, and build the minimum amount needed to test it. If they need help or it doesn't actually solve their problem we can rethink the design before building the rest of the service.</p>
+
+<p>When building a prototype the words written on those screens are one of the most important things to test in a user interface. We want to find out if the way we talk about something makes sense with the way people think about it.</p>
+
+<section class="reading">
+<h2>Further reading</h2>
+<h3>Planning a prototype</h3>
+<ul>
+  <li><a href="https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works">How the alpha phase works</a><span>What alpha is for, testing riskiest assumptions and trying different approaches before beta.</span></li>
+  <li><a href="https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/">Low vs. high fidelity prototypes</a><span>Nielsen Norman Group on when each level of fidelity gives useful feedback.</span></li>
+  <li><a href="https://guides.18f.org/methods/make/wireframing/">Wireframing</a><span>Laying out a flow's screens and content before adding visual detail.</span></li>
+</ul>
+<h3>Building it</h3>
+<ul>
+  <li><a href="https://www.gov.uk/service-manual/design/making-prototypes">Making prototypes</a><span>Choosing the right fidelity, prototyping realistically, and not treating prototype code as production.</span></li>
+  <li><a href="https://guides.18f.org/methods/make/prototyping/">Prototyping</a><span>18F's method for building prototypes to test ideas with users quickly.</span></li>
+  <li><a href="https://www.gov.uk/service-manual/design/writing-for-user-interfaces">Writing for user interfaces</a><span>Plain, task-focused interface copy that reads like the real service.</span></li>
+  <li><a href="https://design-system.service.gov.uk/get-started/prototyping/">Prototyping with the GOV.UK Design System</a><span>Building realistic, testable prototypes from a government design system.</span></li>
+</ul>
+<h3>Testing it with people</h3>
+<ul>
+  <li><a href="https://www.gov.uk/service-manual/user-research/user-research-in-alpha">User research in alpha</a><span>Testing prototypes with users, including people with access needs.</span></li>
+  <li><a href="https://guides.18f.org/methods/validate/usability-testing/">Usability testing</a><span>How the prototype will be tested next, so you know what it needs to support.</span></li>
+</ul>
+<h3>Canadian design systems</h3>
+<ul>
+  <li><a href="https://design.canada.ca/">Canada.ca design</a><span>Content and design guidance, templates and patterns for federal services.</span></li>
+  <li><a href="https://design-system.canada.ca/en/">GC Design System</a><span>CDS's components and guidance for Government of Canada products.</span></li>
+  <li><a href="https://www2.gov.bc.ca/gov/content/digital/design-system">B.C. Design System</a><span>Province of British Columbia components, foundations and content guidance.</span></li>
+  <li><a href="https://designsystem.ontario.ca/">Ontario Design System</a><span>Government of Ontario components, patterns and guidance.</span></li>
+  <li><a href="https://design.alberta.ca/">Government of Alberta Design System</a><span>Alberta's components and design guidance for public services.</span></li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

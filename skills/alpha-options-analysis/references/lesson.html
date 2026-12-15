@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Making informed build vs. buy decisions</title>
+<style>
+:root{--bg:#fdfcfa;--fg:#1d1b22;--muted:#6b6874;--line:#e7e4ec;--accent:#4b2683;--serif:"Iowan Old Style","Charter","Source Serif 4","Source Serif Pro",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141218;--fg:#ebe8f0;--muted:#a19cab;--line:#2c2934;--accent:#d1b2ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.7 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+main{max-width:660px;margin:0 auto;padding:72px 28px 96px}
+header{margin:0 0 40px}
+.hero{display:block;width:100%;max-width:220px;height:auto;margin:0 0 40px}
+@media (min-width:1080px){main{max-width:1000px;position:relative}main>*:not(.hero){max-width:604px}.hero{position:absolute;top:72px;right:28px;width:240px;max-width:none;margin:0}}
+.eyebrow{margin:0 0 14px;font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0;font-size:42px;line-height:1.12;font-weight:600;letter-spacing:-.012em;text-wrap:balance}
+h2{margin:56px 0 14px;font:600 26px/1.25 var(--serif);letter-spacing:-.005em;text-wrap:balance}
+header+h2{margin-top:0}
+p{margin:0 0 1.15em;text-wrap:pretty}
+header+p{font-size:22px;line-height:1.55}
+main>ul{margin:0 0 1.15em;padding-left:1.2em}
+main>ul li{margin:0 0 .35em}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--accent);text-decoration-color:currentColor}
+.reading{margin-top:72px;padding-top:28px;border-top:1px solid var(--line)}
+.reading h2{margin:0 0 24px;font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.reading h3{margin:40px 0 14px;font:600 20px/1.3 var(--serif)}
+.reading h2+h3{margin-top:0}
+.reading ul{margin:0;padding:0;list-style:none;font:15px/1.5 var(--sans)}
+.reading li{margin:0 0 18px}
+.reading li a{display:block;font-weight:600;color:var(--accent);text-decoration:none}
+.reading li a:hover{text-decoration:underline}
+.reading li span{display:block;color:var(--muted)}
+@media (max-width:600px){body{font-size:17px}main{padding:48px 22px 72px}h1{font-size:32px}h2{font-size:23px}header+p{font-size:19px}header{margin-bottom:32px}.hero{max-width:180px;margin-bottom:32px}}
+@media print{body{font-size:12pt;background:none}main{padding:0;max-width:none}main>*:not(.hero){max-width:none}.hero{position:static;max-width:160px}}
+</style>
+</head>
+<body>
+<main>
+
+<img class="hero" src="lesson.png" alt="">
+<header>
+<p class="eyebrow">Lesson</p>
+<h1>Making informed build vs. buy decisions</h1>
+</header>
+
+<h2>Custom software</h2>
+
+<p>Custom software development traditionally has had high upfront cost and high risk for teams without modern product development expertise.</p>
+
+<p>Cross-functional agile teams (consisting of designers, a product manager, and 1-3 software developers) enable organizations to iteratively build and improve custom software products that keep up with their users needs. The downside is that these teams cost in the ballpark of $.5-1M a year, and hiring this talent can be difficult for organizations with legacy technology recruitement/hiring practices.</p>
+
+<p>As a result, many large organizations preferred established "enterprise" solutions that solve a wide range of common problems well enough without custom software.</p>
+
+<h2>Custom off the shelf solutions (COTS)</h2>
+
+<p>COTS solutions advertise both flexibility, built in features, and predictable cost. Despite seeming like a safe choice within government, has in fact led to several high profile failures. To prevent vendor lock in, large COTS platforms that act as a system of record for strategically important organizational data must be interoperable with the application layer, and data must be easy to read and write via APIs.</p>
+
+<h2>Low code</h2>
+
+<p>The benefits are fast setup and user configurability/flexibility. In practice, the breakdown happened when applied to even moderately complex problems. If choosing this path, test whether a non-developer can in fact get a properly configured minimum viable product within 1 week.</p>
+
+<p>If the low code solution is unable to provide a working demo that solves your specific requirements, or refuses to do so with a short amount of time, it is highly unlikely that the solution can be made without custom software development.</p>
+
+<h2>Software as a Service: SaaS</h2>
+
+<p>For established software categories and niches that are very common in private sector (invoicing, document editing, task tracking, and other productivity applications). SaaS products can be very compelling - the prices should be reasonably low for the built in functionality and maintenance because the costs are amortized over thousands or millions of customers.</p>
+
+<p>SaaS solutions can be a good choice for solving problems that are not the core competency of an organization, or aren't user facing as part of a larger end user journey. However, there is a wide range of quality in these products, and in particular they should be avoided if they don't meet organizational constraints like accessibility, or are not interoperable with the rest of the organizations' tools (e.g. via API access).</p>
+
+<p>We always prefer approaches that enable interoperability via APIs, use non-proprietary formats as much as possible, and are built on open standards. Using open software can include vendor managed open source solutions that problem appropriate solutions with enterprise grade (rather than a one-solution-fits all).</p>
+
+<h2>How to pick in the AI era</h2>
+
+<p>The cost of software development is significantly lower now that the cost of writing code is at least 10-100x cheaper. That doesn't mean that custom software is the best choice for problems that the organization has no strategic interest in continuing to invest and maintain it, or where the nature of the data stored requires top end cybersecurity.</p>
+
+<p>In some scenarios, especially with lower maturity technology organizations, existing SaaS solutions may be recommended. With AI, traditional "low code" approaches are often slower to build than custom software with AI and are rarely recommended (the real underlying concerns are often IT constraints, which is a separate risk).</p>
+
+<p>Overall, the best way to decide is to test whether specific user stories and requirements can be met in practice, before fully investing in one path. Modern custom software and SaaS solutions can be set up and tested with real users within a single week. We will do that in the next phase.</p>
+
+<section class="reading">
+<h2>Further reading</h2>
+<h3>Choosing an approach</h3>
+<ul>
+  <li><a href="https://guides.18f.org/derisking-government-tech/software-solutions/">Understanding and choosing a software solution</a><span>Compares COTS, custom, heavily customized COTS, and low-code risks for government needs.</span></li>
+  <li><a href="https://www.gov.uk/service-manual/technology/commercial-off-the-shelf-products-and-services">Using commercial-off-the-shelf products and services</a><span>Requires discovery and alpha evidence before selecting COTS for a government service.</span></li>
+  <li><a href="https://www.gov.uk/service-manual/technology/choosing-technology-an-introduction">Choosing technology: an introduction</a><span>Evaluates adaptability, total ownership cost, lock-in, security, data control, reuse, and prototyping.</span></li>
+  <li><a href="https://www.gov.uk/service-manual/service-standard/point-11-choose-the-right-tools-and-technology">Choose the right tools and technology</a><span>Requires evidence for build-buy decisions, sustainable operation, inclusion, legacy management, and future flexibility.</span></li>
+  <li><a href="https://www.gov.uk/service-manual/technology/moving-away-from-legacy-systems">Moving away from legacy systems</a><span>Compares migration options through constraints, dependencies, realistic prototypes, APIs, contracts, and stakeholder plans.</span></li>
+</ul>
+<h3>Researching the market</h3>
+<ul>
+  <li><a href="https://guides.18f.org/derisking-government-tech/resources/market-research/">How to do market research</a><span>Shows how to assess markets, suppliers, quality, evidence, bias, and acquisition risk.</span></li>
+  <li><a href="https://guides.18f.org/derisking-government-tech/buying-development-services/">Buying custom software development services</a><span>Covers performance-based contracts, incremental budgets, prototypes, and flexible delivery team procurement.</span></li>
+</ul>
+<h3>Staying open and flexible</h3>
+<ul>
+  <li><a href="https://www.gov.uk/guidance/the-technology-code-of-practice">The Technology Code of Practice</a><span>Provides criteria for government technology purchasing, reuse, integration, openness, security, privacy, and sustainability.</span></li>
+  <li><a href="https://www.gov.uk/service-manual/technology/working-with-open-standards">Working with open standards</a><span>Uses open standards to preserve competition, interoperability, flexibility, change, and sustainable cost.</span></li>
+  <li><a href="https://digital.gov.bc.ca/design/dcop/ecosystem/">Take an ecosystem approach</a><span>Guides build-buy choices, lock-in avoidance, interoperability, reuse, SaaS, cloud, open solutions, and internal capacity.</span></li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changing Direction While it's Cheap</title>
+<style>
+:root{--bg:#fdfcfa;--fg:#1d1b22;--muted:#6b6874;--line:#e7e4ec;--accent:#4b2683;--serif:"Iowan Old Style","Charter","Source Serif 4","Source Serif Pro",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141218;--fg:#ebe8f0;--muted:#a19cab;--line:#2c2934;--accent:#d1b2ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.7 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+main{max-width:660px;margin:0 auto;padding:72px 28px 96px}
+header{margin:0 0 40px}
+.hero{display:block;width:100%;max-width:220px;height:auto;margin:0 0 40px}
+@media (min-width:1080px){main{max-width:1000px;position:relative}main>*:not(.hero){max-width:604px}.hero{position:absolute;top:72px;right:28px;width:240px;max-width:none;margin:0}}
+.eyebrow{margin:0 0 14px;font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{margin:0;font-size:42px;line-height:1.12;font-weight:600;letter-spacing:-.012em;text-wrap:balance}
+h2{margin:56px 0 14px;font:600 26px/1.25 var(--serif);letter-spacing:-.005em;text-wrap:balance}
+header+h2{margin-top:0}
+p{margin:0 0 1.15em;text-wrap:pretty}
+header+p{font-size:22px;line-height:1.55}
+main>ul{margin:0 0 1.15em;padding-left:1.2em}
+main>ul li{margin:0 0 .35em}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--accent);text-decoration-color:currentColor}
+.reading{margin-top:72px;padding-top:28px;border-top:1px solid var(--line)}
+.reading h2{margin:0 0 24px;font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.reading h3{margin:40px 0 14px;font:600 20px/1.3 var(--serif)}
+.reading h2+h3{margin-top:0}
+.reading ul{margin:0;padding:0;list-style:none;font:15px/1.5 var(--sans)}
+.reading li{margin:0 0 18px}
+.reading li a{display:block;font-weight:600;color:var(--accent);text-decoration:none}
+.reading li a:hover{text-decoration:underline}
+.reading li span{display:block;color:var(--muted)}
+@media (max-width:600px){body{font-size:17px}main{padding:48px 22px 72px}h1{font-size:32px}h2{font-size:23px}header+p{font-size:19px}header{margin-bottom:32px}.hero{max-width:180px;margin-bottom:32px}}
+@media print{body{font-size:12pt;background:none}main{padding:0;max-width:none}main>*:not(.hero){max-width:none}.hero{position:static;max-width:160px}}
+</style>
+</head>
+<body>
+<main>
+
+<img class="hero" src="lesson.png" alt="">
+<header>
+<p class="eyebrow">Lesson</p>
+<h1>Changing Direction While it's Cheap</h1>
+</header>
+
+<p>Usability testing helps us understand where people get stuck when they use a service. We give participants a task and watch how they try to complete it without guidance. Even 4-6 tests can give significant insight into the severity of problems with our approach or common confusions that we can clear up.</p>
+
+<p>Being an impartial test moderator is important because if we tell someone which button to look for, we can not tell whether they would have found it on their own. When someone takes an unexpected step, asking what they thought would happen can help us understand why.</p>
+
+<p>We include people with disabilities from the first round of testing. People who use assistive technology can show us how they navigate the service and where the design gets in their way.</p>
+
+<p>Testing with a few people early and often gives us chances to make changes while it is still inexpensive to fix or change direction entirely.</p>
+
+<p>First we can create a testing guide to write down the assumptions we need to test and how we will test them. Then when we run the test we can record the results or transcripts and come back to the activity and synthesize our results.</p>
+
+<p>Based on the results, we may find that the prototype is solid, or we may want to go back to prototyping or start an entirely new concept!</p>
+
+<section class="reading">
+<h2>Further reading</h2>
+<h3>Running sessions</h3>
+<ul>
+  <li><a href="https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing">Using moderated usability testing</a><span>GOV.UK guidance on planning tasks, running sessions, and avoiding leading participants.</span></li>
+  <li><a href="https://guides.18f.org/methods/validate/usability-testing/">Usability testing</a><span>18F's method card for think-aloud sessions on a prototype.</span></li>
+  <li><a href="https://design.cra-arc.alpha.canada.ca/en/activities/usability-testing.html">Usability testing (CRA User-Centred Design Guide)</a><span>A Canadian federal team's step-by-step approach, from task success to the report.</span></li>
+  <li><a href="https://www.gov.uk/service-manual/user-research/user-research-in-alpha">User research in alpha</a><span>Using prototypes to test the riskiest assumptions before committing to build.</span></li>
+  <li><a href="https://www.nngroup.com/articles/leading-questions/">Avoid leading questions</a><span>How question wording biases answers, with neutral alternatives.</span></li>
+</ul>
+<h3>Testing with people with disabilities</h3>
+<ul>
+  <li><a href="https://www.gov.uk/service-manual/user-research/running-research-sessions-with-people-with-disabilities">Running research sessions with people with disabilities</a><span>Recruiting, consent, session setup, and extra time for disabled participants.</span></li>
+  <li><a href="https://www.gov.uk/service-manual/technology/testing-with-assistive-technologies">Testing with assistive technologies</a><span>Which screen readers, magnifiers, and speech recognition tools to test with, and how.</span></li>
+  <li><a href="https://www.canada.ca/en/government/system/digital-government/government-canada-digital-standards/build-accessibility-start.html">Build in accessibility from the start</a><span>Government of Canada Digital Standard on testing with people with different disabilities and assistive-technology users.</span></li>
+  <li><a href="https://codefor.ca/blog/how-we-tested-our-site-with-real-people-to-fix-critical-accessibility-barriers/">How we tested our site with real people to fix critical accessibility barriers</a><span>Code for Canada on barriers that automated scans missed.</span></li>
+  <li><a href="https://www.section508.gov/test/usability-testing-with-people-with-disabilities/">Usability testing with people with disabilities</a><span>Practical tips on recruiting and adapting sessions for assistive-technology users.</span></li>
+  <li><a href="https://www.w3.org/WAI/test-evaluate/involving-users/">Involving users in evaluating web accessibility</a><span>W3C on why expert and automated checks need real users alongside them.</span></li>
+</ul>
+<h3>Making sense of results</h3>
+<ul>
+  <li><a href="https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/">Why you only need to test with 5 users</a><span>Nielsen Norman on small, repeated rounds, and when you need more people.</span></li>
+  <li><a href="https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/">Severity ratings for usability problems</a><span>Frequency, impact, and persistence as the basis for severity.</span></li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
