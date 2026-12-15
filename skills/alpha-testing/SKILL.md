@@ -7,7 +7,7 @@ description: Plan and synthesize usability and accessibility testing of an alpha
 * A technology concept and `discovery-report.html` with any research assumptions and concept short list. If either is missing, recommend that activity first.
 * If the partner has already run sessions, skip to Synthesize.
 
-We test assumptions, not the interface. "People liked it" teaches nothing. "4 of 6 couldn't tell whether they qualified teaches a lot.
+We test assumptions, not the interface. "People liked it" teaches nothing. "4 of 6 couldn't tell whether they qualified" teaches a lot.
 
 ## 1. Plan
 Create `test-plan.html` from `references/test-plan-template.html`.

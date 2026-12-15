@@ -10,7 +10,7 @@ description: Turn a short-listed concept into a realistic prototype of the real 
 
 Build just enough of the service to learn whether a concept works for real users. You can understand the proof of concept built so far, but disregard the implementation. Unlike the brainstorm concepts, this should feel like the real thing so testers react to a realistic looking implementation. 
 
-If you have a development environment available, use the best tool for the job, otherwise build the most realistic version as you can in a single HTML + JSS + CSS output.
+If you have a development environment available, use the best tool for the job, otherwise build the most realistic version as you can in a single HTML + JS + CSS output.
 
 Work top-down and build **one flow at a time** per run. At each level below, offer 2–3 real options with your recommendation and the trade-off, let the user choose, then go one level deeper.
 
